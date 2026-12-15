@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 수위와 인류의 남은 영역</title>
-<meta name="claude:search" content="AI 발전을 차오르는 바다로, 21개 인간 역량을 대륙과 섬으로 그린 인터랙티브 지도입니다. 2010년부터 지금까지 시간 막대를 재생하면 실제 AI 사건에 따라 땅이 바깥부터 잠기고, 사람들은 버티거나 이주하거나 낙오하며, 잠긴 땅에서는 AI 로봇이 일합니다. 어두운 바다 위 색칠된 땅과 말풍선이 있는 시뮬레이션형 인포그래픽입니다.">
-<meta name="version" content="1.3">
+<meta name="claude:search" content="AI 발전을 차오르는 바다로, 26개 인간 역량을 대륙과 섬으로 그린 인터랙티브 지도입니다. 2010년부터 지금까지 재생하면 실제 AI 사건에 따라 땅이 바깥부터 잠기고, 사람들은 버티거나 이주하거나 낙오하며, 잠긴 땅에서는 AI 로봇이 일합니다. 155개 직업 중 내 직업과 경력을 고르면 내 일이 여러 땅에 조각으로 나타나 AI가 덮은 비율을 보여 주는 시뮬레이션형 인포그래픽입니다.">
+<meta name="version" content="1.4">
 <style>
 :root{--fg:#e8eef7;--mut:#7d8aa3;--acc:#ffd166;--blue:#7cc4ff;--org:#ff8a3d}
 *{box-sizing:border-box}
@@ -50,8 +50,19 @@ h1{margin:0;font-size:clamp(22px,3.2vw,34px);font-weight:700}
 #lab{pointer-events:none}
 .stats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--mut)}
 .stats b{display:inline-block;min-width:2.4em;color:var(--fg);font-variant-numeric:tabular-nums}
+.me{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;padding:10px 14px;border:1px solid #3d3a2a;border-radius:10px;background:rgba(255,209,102,.06)}
+.me label{font-weight:800;color:#ffd166;font-size:15px}
+.me select{height:34px;max-width:100%;padding:0 6px;border:1px solid #3a4a6e;border-radius:6px;background:#16203a;color:var(--fg);font-size:14px;cursor:pointer}
+.me select:focus-visible{outline:2px solid #ffd166;outline-offset:1px}
+.mer{flex:1 1 280px;display:flex;align-items:center;gap:10px;min-width:0;height:34px;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden}
+.mer b{color:#ffd166;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;display:inline-block;min-width:3.4em;text-align:right}
+.mbar{flex:1;display:flex;height:12px;min-width:80px;border-radius:6px;overflow:hidden;background:#1d2a45}
+.mbar span{position:relative;height:100%;background:#6fae6a;box-shadow:inset -1px 0 #0b1020}
+.mbar i{position:absolute;left:0;top:0;bottom:0;background:#3f8fd8}
+.mtags{flex-basis:100%;height:18px;font-size:12px;line-height:18px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mine{color:#ffd166}
 .k.ai{border-radius:2px;background:#e6f2ff;box-shadow:0 0 0 1.5px #5ef0ff}
-.k{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--acc)}
+.k{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:#7fd8c8}
 .k.m{box-shadow:0 0 0 1.5px #fff}
 .k.l{background:#8d97a6;box-shadow:0 0 0 2px var(--org)}
 .k.s{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(200,225,255,.7)}
@@ -106,6 +117,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
   </div>
  </header>
  <div id="cap" class="cap"></div>
+ <div class="me">
+  <label for="job">★ 내 일</label>
+  <select id="job"><option value="">직업 고르기</option></select>
+  <select id="lvl" aria-label="경력"><option value="0">신입</option><option value="1" selected>경력</option><option value="2">전문가</option></select>
+  <div class="mer" id="mer"></div>
+  <div class="mtags" id="mtags"></div>
+ </div>
  <div class="stage">
   <svg id="land" viewBox="0 0 1200 660" role="img" aria-label="AI의 바다와 인간 역량의 대륙·섬"></svg>
   <svg id="map" viewBox="0 0 1200 660" aria-hidden="true"></svg>
@@ -128,7 +146,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
   <div id="date" class="date"></div>
  </div>
  <div id="info" class="info"></div>
- <p class="note">땅 넓이는 높이(인간 고유도)에 비례 · 땅마다 5구역(각 20%) · 사건마다 AI가 바깥부터 몇 번째 구역의 일까지 해냈는지 기록하고, 그 시점까지 가장 깊이 닿은 구역까지 잠김 · 가장 안쪽 구역은 어느 땅도 잠기지 않음 · 처음 거주자는 쉬운 일의 땅에 많고, 어려운 일의 땅일수록 적음 ·지도에는 물가에 맞닿은 구역 이름만 보이고, 땅에 마우스를 올리면 다섯 구역이 모두 보임 ·남은 인류 영역 = 높이로 가중한 남은 면적 · v1.3</p>
+ <p class="note">땅 넓이는 높이(인간 고유도)에 비례 · 땅마다 5구역(각 20%) · 사건마다 AI가 바깥부터 몇 번째 구역의 일까지 해냈는지 기록하고, 그 시점까지 가장 깊이 닿은 구역까지 잠김 · 가장 안쪽 구역은 어느 땅도 잠기지 않음 · 처음 거주자는 쉬운 일의 땅에 많고, 어려운 일의 땅일수록 적음 ·지도에는 물가에 맞닿은 구역 이름만 보이고, 땅에 마우스를 올리면 다섯 구역이 모두 보임 ·남은 인류 영역 = 높이로 가중한 남은 면적 · ★ 내 일: 한 직업을 여러 땅의 조각으로 나눠 보여 줌, 신입은 바깥 1~2구역·경력은 2~4구역·전문가는 3~5구역의 일을 한다고 가정, 직업별 땅 비중은 제작자 추정치 · v1.4</p>
 </div>
 <div id="tip" class="tip" hidden></div>
 <script src="data.js"></script>
@@ -151,7 +169,7 @@ const BANDS=Array.from({length:NZ},(_,z)=>[z/NZ,(z+1)/NZ]);
 const zk=(k,n)=>Math.min(NZ-1,Math.floor(k*NZ/n));
 const C0={x:640,y:340,sx:1.15,sy:.88};
 const ISL={calc:[140,118],game:[150,548],speech:[1122,345],vision:[1100,135],trans:[1095,555]};
-const RING=['judge','empathy'],SECT=['office','write','design','art','music','teach','persuade','law','med','sci','math','code','drive','body'],KA=190;
+const RING=['judge','empathy'],SECT=['factory','office','write','design','art','music','teach','service','persuade','law','med','care','sci','math','code','drive','field','craft','body'],KA=150;
 const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?a:b);};
 
 const regs=PEAKS.map((p,i)=>Object.assign({},p,{idx:i,zones:(typeof ZONES!=='undefined'&&ZONES[p.id]&&ZONES[p.id].length===NZ)?ZONES[p.id]:['바깥 땅','둘째 땅','가운데 땅','넷째 땅','핵심 땅'],cells:[],f:[rand()*TAU,rand()*TAU,rand()*TAU]}));
@@ -311,13 +329,14 @@ regs.forEach(g=>{
  g.nm=mk('text',{x:np[0].toFixed(1),y:np[1].toFixed(1),class:'iname'},lab);g.nm.textContent=g.name;
 });
 
-const COLORS=['#ffd166','#ff8fa3','#9be7a5','#ffb27a','#f6c1ff','#f3f6fb'];
+const COLORS=['#7fd8c8','#ff8fa3','#9be7a5','#ffb27a','#f6c1ff','#f3f6fb'];
 const people=[];
 regs.forEach(g=>{if(!g.n)return;const np=Math.max(3,Math.round(g.n*pw(g.h)/DENS));for(let k=0;k<np;k++){
  const c=cxy(g.order[0]);
  people.push({ci:Math.floor(rand()*COLORS.length),home:g.idx,dest:g.idx,u:.03+.94*(k+rand())/np,a:rand(),s2:rand(),s3:rand(),s4:rand(),jx:(rand()-.5)*4,jy:(rand()-.5)*3,ph:rand()*TAU,fate:'home',x:c[0],y:c[1],sx:c[0],sy:c[1],fx:0,fy:0,tx:c[0],ty:c[1],t:1,dur:1,jump:0,h:0,delay:0,sk:0});
 }});
 // 잠긴 땅에 들어와 일하는 AI: 물이 그 칸에 닿으면 나타난다
+let ME=null; // 내 일: 직업을 이루는 땅 조각들
 const AIDENS=12,bots=[];
 regs.forEach(g=>{if(!g.n||!g.ev.length)return;const m=Math.max(1,Math.round(.8*g.n/AIDENS));for(let k=0;k<m;k++){const ci=Math.min(g.n-1,Math.floor((k+rand())/m*.8*g.n)),p=cxy(g.order[ci]);bots.push({g:g.idx,k:ci,x:p[0]+(rand()-.5)*3,y:p[1]+(rand()-.5)*3,ph:rand()*TAU,a:0,sx:p[0],sy:p[1]});}});
 bots.sort((a,b)=>a.y-b.y);
@@ -358,6 +377,7 @@ function fit(){
  cv.width=w;cv.height=h;K=w/W;
  SPR.n=COLORS.map(c=>spr(c,'#0b1020',.8,0));SPR.m=COLORS.map(c=>spr(c,'#ffffff',1.1,0));
  SPR.l=spr('#8d97a6','#0b1020',.8,1);SPR.s=spr('#4a5a72','#0b1020',.8,2);SPR.ai=[botSpr(0),botSpr(1)];
+ SPR.me=spr('#ffd166','#ffffff',1.3,0);SPR.meL=spr('#ffd166','#ffffff',1.3,1);
  if(ready)draw(tS);
 }
 const rrect=(c,x,y,w,h,r)=>{c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();};
@@ -388,6 +408,7 @@ function draw(s){
   const sc=1+q.h/40,sp=q.fate==='lost'?SPR.l:q.fate==='move'?SPR.m[q.ci]:SPR.n[q.ci];
   ctx.drawImage(sp,q.sx-6*sc,q.sy-11*sc,12*sc,13*sc);
  }
+ if(ME)drawMe(s);
  ctx.font='700 10px system-ui,"Malgun Gothic",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
  for(const b of bubs){
   if(!b.q)continue;
@@ -398,6 +419,27 @@ function draw(s){
   ctx.fillStyle=BCOL[b.k]||'#eef3fa';ctx.beginPath();rrect(ctx,x-b.w/2,y-15,b.w,15,5);ctx.moveTo(tx-3,y-.5);ctx.lineTo(tx+3,y-.5);ctx.lineTo(tx,y+4);ctx.closePath();ctx.fill();
   ctx.fillStyle=b.k==='sunk'?'#33415c':b.k==='ai'?'#7cf3ff':'#0b1020';ctx.fillText(b.t,x,y-7.3);
  }
+ ctx.globalAlpha=1;
+}
+function drawMe(s){
+ ctx.font='800 12px system-ui,"Malgun Gothic",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+ ME.p.forEach((p,k)=>{
+  const g=p.g;if(!g.n)return;
+  const c=DC[g.idx],fl=c>=p.hi-.005;
+  const u=Math.min(p.hi-.01,fl?p.hi-.03:Math.max((p.lo+p.hi)/2,c+.03)),i0=Math.max(0,Math.min(g.n-1,Math.floor(u*g.n)));
+  if(i0!==p.ci){
+   p.ci=i0;let b=g.order[i0],bd=1e12;const ww=Math.max(6,Math.round(g.n*.03));
+   for(let j=i0;j<Math.min(g.n,i0+ww);j++){const q=cxy(g.order[j]),d=(q[0]-g.am[0])**2+(q[1]-g.am[1])**2;if(d<bd){bd=d;b=g.order[j];}}
+   const q=cxy(b);p.tx=q[0];p.ty=q[1];if(p.x<0){p.x=p.tx;p.y=p.ty;}
+  }
+  p.x+=(p.tx-p.x)*.06;p.y+=(p.ty-p.y)*.06;
+  const y=p.y+(fl?Math.sin(s*1.6+k)*1.2:0);p.sx=p.x;p.sy=y-4;
+  const r=11+2*Math.sin(s*3+k);
+  ctx.globalAlpha=.28;ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(p.x,y-5,r,0,TAU);ctx.fill();
+  ctx.globalAlpha=.9;ctx.strokeStyle='#ffd166';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(p.x,y-5,r,0,TAU);ctx.stroke();
+  ctx.globalAlpha=1;ctx.drawImage(fl?SPR.meL:SPR.me,p.x-9,y-17,18,19.5);
+  const t=k?'★':'★ 나';ctx.lineWidth=3;ctx.strokeStyle='#0b1020';ctx.strokeText(t,p.x,y-24);ctx.fillStyle='#ffd166';ctx.fillText(t,p.x,y-24);
+ });
  ctx.globalAlpha=1;
 }
 function spot(g,u,q){const c=g.order[Math.max(0,Math.min(g.n-1,Math.floor(u*g.n)))],p=cxy(c);return [p[0]+q.jx,p[1]+q.jy];}
@@ -559,16 +601,18 @@ function caption(){
  let key,html;
  if(month>=END&&!playing){
   const c=counts(),dry=regs.filter(g=>TC[g.idx]===0);
-  key='end'+c.home+'.'+c.adapt+'.'+c.move+'.'+c.lost+'.'+c.sunk;
-  html='<div class="cd">'+kfmt(END)+' · 지금</div><div class="ct">'+people.length+'명 가운데 '+(c.home+c.adapt)+'명은 자기 땅에서 버티고, '+c.move+'명은 다른 땅으로 옮겼습니다. '+c.lost+'명은 물 위를 떠돌고, '+c.sunk+'명은 시대의 흐름을 따라가지 못하고 가라앉았습니다.</div><div class="cs">잠긴 땅에서는 AI '+aiOn(TC)+'대가 쉬지 않고 일합니다. '+
+  key='end'+c.home+'.'+c.adapt+'.'+c.move+'.'+c.lost+'.'+c.sunk+(ME?ME.j.n+ME.l:'');
+  const mine=ME?'<span class="mine">★ 당신의 일('+esc(ME.j.n)+' · '+LVL[ME.l]+') 중 AI가 덮은 부분은 '+mePct().toFixed(1)+'%입니다.</span> ':'';
+  html='<div class="cd">'+kfmt(END)+' · 지금</div><div class="ct">'+mine+people.length+'명 가운데 '+(c.home+c.adapt)+'명은 자기 땅에서 버티고, '+c.move+'명은 다른 땅으로 옮겼습니다. '+c.lost+'명은 물 위를 떠돌고, '+c.sunk+'명은 가라앉았습니다.</div><div class="cs">잠긴 땅에서는 AI '+aiOn(TC)+'대가 쉬지 않고 일합니다. '+
    (dry.length?'아직 물이 닿지 않은 땅: '+dry.map(g=>esc(g.name)).join(' · ')+'. ':'')+(TC.every(v=>v<.99)?'어느 땅이든 가장 안쪽은 아직 사람의 자리입니다.':'')+'</div>';
  }else{
   const done=events.filter(e=>e.i<=month);
   if(!done.length){key='intro';html='<div class="cd">2010년</div><div class="ct">사람들은 하나의 대륙과 '+islands.length+'개의 섬에 흩어져 살고 있었습니다.</div><div class="cs">AI의 바다는 아직 해안선 밖에 있었습니다.</div>';}
   else{
-   const li=done[done.length-1].i,grp=done.filter(e=>e.i===li);key='e'+li;
+   const li=done[done.length-1].i,grp=done.filter(e=>e.i===li);
    const own=e=>typeof STORIES!=='undefined'&&STORIES[e.date+' '+e.peak]?0:1;grp.sort((a,b)=>own(a)-own(b));
-   html='<div class="cd">'+kfmt(li)+(grp.length>1?' · 사건 '+grp.length+'건':'')+'</div><div class="ct">'+grp.map(e=>esc(story(e))).join(' ')+'</div><div class="cs">'+grp.map(e=>esc(e.title)+' ('+esc(e.source)+')').join(' · ')+'</div>';
+   const hit=ME&&grp.some(e=>ME.p.some(p=>p.g.id===e.peak));key='e'+li+(hit?'*':'');
+   html='<div class="cd">'+kfmt(li)+(grp.length>1?' · 사건 '+grp.length+'건':'')+(hit?' · <span class="mine">★ 내 일에 닿은 물결</span>':'')+'</div><div class="ct">'+grp.map(e=>esc(story(e))).join(' ')+'</div><div class="cs">'+grp.map(e=>esc(e.title)+' ('+esc(e.source)+')').join(' · ')+'</div>';
   }
  }
  if(key!==capKey){capKey=key;cap.innerHTML=html;cap.classList.remove('show');void cap.offsetWidth;cap.classList.add('show');}
@@ -592,6 +636,58 @@ function updateLevel(){
  if(pct!==lastPct){lastPct=pct;pctEl.textContent=pct;}
  const meta=kfmt(month)+' 기준 · AI가 덮은 땅 '+(100-p).toFixed(1)+'% · 사람 '+people.length+'명';
  if(meta!==lastMeta){lastMeta=meta;metaEl.textContent=meta;}
+ updMe();
+}
+// 내 일 고르기: 직업 = 여러 땅의 조각, 경력에 따라 땅의 어느 구역 일을 하는지가 다르다
+const MB=[[0,.4],[.2,.7],[.5,1]],LVL=['신입','경력','전문가'];
+const jobSel=$('job'),lvlSel=$('lvl'),mer=$('mer'),mtags=$('mtags'),JL=[];
+regs.forEach(g=>{g.am=g.n?meanXY(g.cells):[0,0];});
+if(typeof JOBS!=='undefined')JOBS.forEach(gr=>{
+ const og=document.createElement('optgroup');og.label=gr[0];
+ gr[1].forEach(jb=>{
+  const w=[];String(jb[1]).replace(/([a-z]+)(\d+(?:\.\d+)?)/g,(m,id,v)=>{if(byId[id]&&byId[id].n)w.push({g:byId[id],w:+v});return m;});
+  const tot=w.reduce((s,o)=>s+o.w,0);if(!tot)return;
+  w.forEach(o=>{o.w/=tot;});w.sort((a,b)=>b.w-a.w);
+  const o=document.createElement('option');o.value=JL.length;o.textContent=jb[0];og.appendChild(o);JL.push({n:jb[0],gr:gr[0],w});
+ });
+ if(og.children.length)jobSel.appendChild(og);
+});
+jobSel.options[0].textContent='직업 고르기 ('+JL.length+'개)';
+let meKey='';
+function setJob(save){
+ const j=jobSel.value===''?null:JL[+jobSel.value];
+ if(!j)ME=null;
+ else{
+  const b=MB[+lvlSel.value]||MB[1];
+  ME={j,l:+lvlSel.value,p:j.w.map(o=>({g:o.g,w:o.w,lo:b[0],hi:b[1],x:-1,y:-1,tx:0,ty:0,sx:0,sy:0,ci:-1,cov:0,st:-1}))};
+  mer.innerHTML='<span>AI가 덮은 내 일</span><b id="mpct"></b><div class="mbar">'+ME.p.map(p=>'<span style="width:'+(p.w*100).toFixed(1)+'%" title="'+esc(p.g.name)+' '+Math.round(p.w*100)+'%"><i></i></span>').join('')+'</div>';
+  ME.pc=$('mpct');[...mer.querySelectorAll('.mbar i')].forEach((el,k)=>{ME.p[k].el=el;});
+  mtags.textContent=j.n+' · '+LVL[ME.l]+' — '+ME.p.map(p=>p.g.name+' '+Math.round(p.w*100)+'%').join(' · ');
+ }
+ if(save)try{localStorage.setItem('awl-job',JSON.stringify(ME?{n:j.n,l:ME.l}:null));}catch(e){}
+ meKey='';updMe();capKey='';caption();
+}
+function updMe(){
+ if(!ME){if(meKey!=='-'){meKey='-';mer.innerHTML='<span>직업을 고르면 지도에 <span class="mine">★ 내 일의 조각</span>이 나타납니다</span>';mtags.textContent='한 직업은 여러 땅에 걸쳐 일합니다 · 땅별 비중은 제작자 추정치';}return;}
+ let cov=0;
+ ME.p.forEach(p=>{p.cov=Math.max(0,Math.min(1,(DC[p.g.idx]-p.lo)/(p.hi-p.lo)));cov+=p.w*p.cov;});
+ const k=(cov*100).toFixed(1);
+ if(k===meKey)return;meKey=k;
+ ME.pc.textContent=k+'%';
+ ME.p.forEach(p=>{
+  p.el.style.width=(p.cov*100).toFixed(1)+'%';
+  const st=p.cov>=.995?2:p.cov>.005?1:0;
+  if(p.st>=0&&st>p.st&&p.x>=0&&playing)bubble(p,st===2?'lost':'edge',st===2?'내 「'+p.g.name+'」 일이 다 잠겼어':'내 「'+p.g.name+'」 일, AI가 하기 시작했어');
+  p.st=st;
+ });
+}
+const mePct=()=>ME?ME.p.reduce((s,p)=>s+p.w*Math.max(0,Math.min(1,(TC[p.g.idx]-p.lo)/(p.hi-p.lo))),0)*100:0;
+jobSel.addEventListener('change',()=>setJob(true));
+lvlSel.addEventListener('change',()=>setJob(true));
+function restoreJob(){
+ let v=null;try{v=JSON.parse(localStorage.getItem('awl-job')||'null');}catch(e){}
+ if(v&&v.n){const i=JL.findIndex(j=>j.n===v.n);if(i>=0){jobSel.value=String(i);lvlSel.value=String(v.l>=0&&v.l<3?v.l:1);}}
+ setJob(false);
 }
 function setPlay(){playBtn.textContent=playing?'❚❚':'▶';playBtn.setAttribute('aria-label',playing?'일시정지':'재생');caption();}
 playBtn.addEventListener('click',()=>{
@@ -661,6 +757,7 @@ if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else addEventListen
 
 setMonth(0);
 regs.forEach(g=>{DC[g.idx]=TC[g.idx];});
+restoreJob();
 if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setTimeout(()=>{if(!playing&&month===0){playPos=0;hold=0;playing=true;setPlay();}},1500);
 people.forEach(q=>{q.x=q.tx;q.y=q.ty;q.t=1;q.sk=q.fate==='sunk'?10:0;});
 updateLevel();clearSel();

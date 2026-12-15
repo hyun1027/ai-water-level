@@ -8,8 +8,11 @@ const PEAKS = [
  {id:'law',name:'법률',h:65},{id:'math',name:'수학 증명',h:70},
  {id:'teach',name:'교육',h:70},{id:'art',name:'예술 창작',h:75},
  {id:'persuade',name:'설득·협상',h:80},{id:'sci',name:'과학적 발견',h:80},
- {id:'body',name:'신체 숙련·돌봄',h:85},{id:'empathy',name:'공감·관계',h:90},
- {id:'judge',name:'가치판단·책임',h:97}
+ {id:'body',name:'신체 숙련',h:85},{id:'empathy',name:'공감·관계',h:90},
+ {id:'judge',name:'가치판단·책임',h:97},
+ {id:'factory',name:'정형 조립·제조',h:35},{id:'service',name:'고객 응대·판매',h:45},
+ {id:'field',name:'현장 작업',h:75},{id:'craft',name:'손기술',h:80},
+ {id:'care',name:'돌봄',h:88}
 ];
 
 // z: AI가 바깥부터 몇 번째 구역까지 해냈는지 (5구역 중 1~4, 가장 안쪽은 잠기지 않음)
@@ -55,7 +58,7 @@ const EVENTS = [
  {date:'2023-11',title:'GNoME, 새 결정 구조 220만 개 발견',source:'Nature',url:'https://www.nature.com/articles/s41586-023-06735-9',peak:'sci',level:75,z:3},
  {date:'2023-12',title:'펀서치, 수학 난제에서 새 해 발견',source:'Nature',url:'https://www.nature.com/articles/s41586-023-06924-6',peak:'math',level:65,z:2},
  {date:'2024-01',title:'알파지오메트리, IMO 기하 금메달 근접',source:'Nature',url:'https://www.nature.com/articles/s41586-023-06747-5',peak:'math',level:65,z:3},
- {date:'2024-02',title:'클라나 AI 상담원, 상담 3분의 2 처리',source:'Klarna',url:'https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/',peak:'empathy',level:85,z:1},
+ {date:'2024-02',title:'클라나 AI 상담원, 상담 3분의 2 처리',source:'Klarna',url:'https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/',peak:'service',level:45,z:2},
  {date:'2024-03',title:'데빈, \'AI 소프트웨어 엔지니어\' 공개',source:'Cognition',url:'https://www.cognition.ai/blog/introducing-devin',peak:'code',level:50,z:3},
  {date:'2024-05',title:'GPT-4o, 사람처럼 실시간 음성 대화',source:'OpenAI',url:'https://openai.com/index/hello-gpt-4o/',peak:'speech',level:25,z:4},
  {date:'2024-05',title:'GPT-4o, 실시간 통역 시연',source:'OpenAI',url:'https://openai.com/index/hello-gpt-4o/',peak:'trans',level:30,z:3},
@@ -78,7 +81,12 @@ const EVENTS = [
  {date:'2025-09',title:'OpenAI, ICPC 12문제 모두 풀어',source:'TechRepublic',url:'https://www.techrepublic.com/article/openai-deepmind-icpc-2025-results/',peak:'code',level:55,z:4},
  {date:'2025-10',title:'C2S-Scale, 항암 새 가설 실험 확인',source:'Google',url:'https://blog.google/technology/ai/google-gemma-ai-cancer-therapy-discovery/',peak:'sci',level:75,z:4},
  {date:'2025-10',title:'1X, 가정용 휴머노이드 NEO 예약 판매',source:'Business Wire',url:'https://www.businesswire.com/news/home/20251027434628/en/1X-Launches-NEO-The-Robot-Redefining-Life-at-Home',peak:'body',level:80,z:3},
- {date:'2025-11',title:'AI 가수 곡, 빌보드 컨트리 판매 1위',source:'The Register',url:'https://www.theregister.com/2025/11/10/ai_country_artist_hits_number_one/',peak:'music',level:60,z:4}
+ {date:'2025-11',title:'AI 가수 곡, 빌보드 컨트리 판매 1위',source:'The Register',url:'https://www.theregister.com/2025/11/10/ai_country_artist_hits_number_one/',peak:'music',level:60,z:4},
+ {date:'2016-05',title:'폭스콘, 로봇으로 6만 명 대체',source:'BBC',url:'https://www.bbc.com/news/technology-36376966',peak:'factory',level:30,z:1},
+ {date:'2018-01',title:'아마존 고, 계산원 없는 매장 개장',source:'Wikipedia',url:'https://en.wikipedia.org/wiki/Amazon_Go',peak:'service',level:40,z:1},
+ {date:'2018-03',title:'로봇 플리피, 버거 패티 굽기 투입',source:'Miso Robotics',url:'',peak:'craft',level:75,z:1},
+ {date:'2022-01',title:'존디어, 완전 자율 트랙터 공개',source:'John Deere',url:'https://www.deere.com/en/news/all-news/autonomous-tractor-reveal/',peak:'field',level:70,z:1},
+ {date:'2025-07',title:'아마존, 물류 로봇 100만 대 돌파',source:'Amazon',url:'https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model',peak:'factory',level:35,z:2}
 ];
 
 const ZONES = {  // 땅마다 바깥(쉬운 일) → 안쪽(어려운 일) 5구역. 각 구역은 땅의 20%
@@ -100,9 +108,14 @@ const ZONES = {  // 땅마다 바깥(쉬운 일) → 안쪽(어려운 일) 5구�
  art:['장식 그림','경매 작품','사진 공모전','작가 세계관','예술의 의미'],
  persuade:['광고 문구','협상 게임','토론 설득','외교·중재','신뢰 쌓기'],
  sci:['문헌 정리','구조 예측','소재 탐색','가설 생성','질문 설정'],
- body:['정해진 동작','물건 집기','가사 노동','정밀 손기술','섬세한 돌봄'],
- empathy:['고객 응대','감정 읽기','위로의 말','심리 치료','곁에 있기'],
- judge:['규칙 적용','심사·채점','정책 판단','윤리적 선택','책임지는 결정']
+ body:['정해진 동작','물건 집기','가사 노동','낯선 물건 다루기','몸이 익힌 감각'],
+ empathy:['친절한 말투','감정 읽기','위로의 말','심리 치료','곁에 있기'],
+ judge:['규칙 적용','심사·채점','정책 판단','윤리적 선택','책임지는 결정'],
+ factory:['반복 조립','검사·선별','설비 운전','공정 개선','현장 문제 해결'],
+ service:['계산·결제','단순 문의','상품 추천','불만 응대','단골 관계'],
+ field:['단순 운반','장비 운전','시공·수확','현장 판단','숙련 감독'],
+ craft:['정량 조리','반복 손질','맞춤 시술·수리','손맛·감각','장인 기술'],
+ care:['기록·투약 확인','일상 보조','신체 돌봄','상태 살피기','곁을 지키는 돌봄']
 };
 
 const TALK = {  // 땅마다 사람들이 평소에 하는 말
@@ -124,9 +137,14 @@ const TALK = {  // 땅마다 사람들이 평소에 하는 말
  art:['그림은 넘쳐나','왜 그리는지가 중요해','내 세계를 그릴 거야'],
  persuade:['AI가 말을 더 잘해','신뢰는 사람이 쌓아','악수는 직접 해야지'],
  sci:['가설은 AI가 내','무엇을 물을지는 나','실험은 손으로 해'],
- body:['로봇이 빨래를 개','손길은 사람이 따뜻해','어르신은 내가 돌봐'],
+ body:['로봇이 빨래를 개','몸이 먼저 기억해','처음 보는 건 내가 들지'],
  empathy:['곁에 있어 줄게','위로는 같이 있는 것','오늘 하루 어땠어?'],
- judge:['결정은 사람이 해','책임질 사람이 필요해','옳은 게 뭘까']
+ judge:['결정은 사람이 해','책임질 사람이 필요해','옳은 게 뭘까'],
+ factory:['라인은 로봇이 돌려','고장 나면 날 불러','공정은 내가 알지'],
+ service:['계산대가 사라졌네','화난 손님은 내 몫','단골은 얼굴로 알지'],
+ field:['날씨는 기계가 몰라','현장은 매일 달라','흙 만지는 게 내 일'],
+ craft:['손맛은 못 따라 해','레시피는 AI가 줘','머리카락은 다 달라'],
+ care:['어르신은 내가 돌봐','손 잡아 드리는 게 일','기록은 AI, 돌봄은 나']
 };
 
 const STORIES = {  // 사건별 한 줄 이야기 (키: 'date peak'). 없으면 구역 이름으로 자동 생성
@@ -155,5 +173,109 @@ const STORIES = {  // 사건별 한 줄 이야기 (키: 'date peak'). 없으면 
  '2025-09 code':'대회 알고리즘까지 잠겼습니다. 시스템을 설계하는 시니어의 땅은 아직 남았습니다.',
  '2025-10 sci':'가설을 세우는 기계가 실험실에 들어왔습니다. 무엇을 물을지는 여전히 사람이 정합니다.',
  '2025-10 body':'로봇이 빨래를 개기 시작했습니다. 아직은 사람의 손을 빌려서.',
+ '2016-05 factory':'조립 라인의 6만 자리를 로봇이 채웠습니다. 멈춘 라인을 고치는 사람은 아직 필요합니다.',
+ '2024-02 service':'상담 창구의 3분의 2를 AI가 맡았습니다. 화난 손님의 마음을 푸는 일은 아직 사람의 몫입니다.',
+ '2022-01 field':'운전석이 빈 트랙터가 밭을 갈기 시작했습니다. 날씨와 흙을 읽는 일은 아직 사람의 것입니다.',
  '2025-11 music':'AI의 노래가 차트 1위에 올랐습니다. 그 노래에 마음이 움직인 것은 여전히 사람이었습니다.'
 };
+
+// 직업 = 여러 땅(역량)에 걸친 일의 조합. 숫자는 비중(합 10), 제작자 추정치
+const JOBS = [
+ ['경영·관리',[
+  ['최고경영자·임원','judge4 persuade3 empathy1 office1 write1'],['중간관리자·팀장','judge3 empathy2 office2 persuade2 write1'],
+  ['기획자·전략가','office3 write2 judge2 persuade2 calc1'],['프로젝트 매니저','office3 judge2 persuade2 empathy2 code1'],
+  ['인사 담당자','office3 empathy3 judge2 persuade1 law1'],['마케터','write3 persuade3 design2 calc1 office1'],
+  ['홍보 담당자','write4 persuade4 office1 empathy1'],['자영업자·소상공인','service3 judge2 persuade2 calc1 office1 empathy1'],
+  ['스타트업 창업자','judge3 persuade3 code1 office1 design1 empathy1']]],
+ ['IT·개발',[
+  ['백엔드 개발자','code7 math1 office1 judge1'],['프론트엔드 개발자','code6 design3 office1'],
+  ['모바일 앱 개발자','code7 design2 office1'],['데이터 분석가','calc3 code3 math2 office1 write1'],
+  ['AI 엔지니어·데이터 사이언티스트','code4 math3 sci2 calc1'],['데이터베이스 관리자','code5 office3 calc1 judge1'],
+  ['정보보안 전문가','code5 judge2 vision1 math1 office1'],['시스템·네트워크 엔지니어','code5 office2 judge2 body1'],
+  ['IT 기획자','office3 code2 persuade2 judge2 write1'],['QA·테스트 엔지니어','code5 office3 vision1 judge1'],
+  ['UX·UI 디자이너','design6 empathy2 code1 write1'],['게임 개발자','code5 game2 design2 art1']]],
+ ['과학·공학·연구',[
+  ['기초과학 연구원','sci5 math2 write2 judge1'],['실험 연구원','sci4 body2 office2 calc1 vision1'],
+  ['기계 공학자','sci3 math2 design2 judge2 factory1'],['전기·전자 공학자','sci3 math2 code2 design1 judge2'],
+  ['화학 공학자','sci4 math2 factory2 judge2'],['건축가','design4 art2 judge2 law1 persuade1'],
+  ['토목 공학자','sci2 math2 design2 field2 judge2'],['생명과학 연구원','sci5 body2 write2 judge1'],
+  ['환경 연구원','sci4 field2 write2 judge2'],['통계학자','math4 calc3 code2 write1']]],
+ ['보건·의료',[
+  ['의사(내과·가정의학)','med4 judge3 empathy2 body1'],['외과 의사','med3 body3 judge3 empathy1'],
+  ['영상의학과 의사','med5 vision3 judge2'],['간호사','care4 empathy2 med2 judge1 office1'],
+  ['약사','med4 calc2 service2 empathy1 judge1'],['치과 의사','med3 craft3 judge2 empathy2'],
+  ['한의사','med4 body2 empathy2 judge2'],['물리치료사','body4 care3 empathy2 med1'],
+  ['임상병리사','med3 vision3 sci2 office2'],['방사선사','vision3 med3 body2 care2'],
+  ['수의사','med4 body3 empathy2 judge1'],['심리상담사','empathy6 judge2 speech1 med1'],
+  ['응급구조사','body3 care3 judge3 drive1'],['영양사','med2 calc2 craft2 care2 office2']]],
+ ['교육',[
+  ['초등학교 교사','teach4 empathy3 care2 judge1'],['중고등학교 교사','teach5 empathy2 judge2 write1'],
+  ['대학 교수','teach3 sci3 write2 judge2'],['학원 강사','teach6 persuade2 empathy1 calc1'],
+  ['유치원·어린이집 교사','care4 teach3 empathy3'],['특수교사','empathy4 teach3 care3'],
+  ['교육 콘텐츠 개발자','teach3 write3 design2 code1 office1'],['외국어 강사','teach5 trans3 speech1 empathy1']]],
+ ['법률·행정·공공',[
+  ['변호사','law5 persuade2 write2 judge1'],['판사·검사','judge5 law4 write1'],
+  ['법무사·법률 사무원','law5 office4 write1'],['행정 공무원','office5 law2 judge2 write1'],
+  ['세무사','calc4 law3 office2 judge1'],['노무사','law4 persuade2 empathy2 office2'],
+  ['정치인','persuade5 judge3 empathy2'],['여론·사회조사 분석가','calc3 write3 math2 judge2'],
+  ['경찰관','judge3 body2 empathy2 law2 drive1'],['소방관','body4 field3 judge3']]],
+ ['금융·회계·사무',[
+  ['회계사','calc4 office3 law2 judge1'],['경리·회계 사무원','calc5 office5'],
+  ['은행 창구 직원','service4 calc3 office2 persuade1'],['금융 상담사·PB','persuade4 calc2 empathy2 judge2'],
+  ['증권·투자 분석가','judge3 calc3 math2 write2'],['보험 설계사','persuade5 empathy2 calc2 service1'],
+  ['손해사정사','office3 judge3 law2 calc2'],['일반 사무원','office7 write2 calc1'],
+  ['비서','office5 empathy2 speech1 write1 judge1'],['데이터 입력원','office6 calc2 vision2'],
+  ['콜센터 상담원','service5 speech3 empathy2'],['텔레마케터','service4 persuade4 speech2']]],
+ ['문화·예술·미디어',[
+  ['기자','write5 judge2 persuade1 speech1 empathy1'],['작가·소설가','write6 art3 empathy1'],
+  ['웹툰 작가','art4 design3 write3'],['일러스트레이터','design6 art4'],
+  ['그래픽 디자이너','design7 art2 persuade1'],['영상 PD·편집자','design3 art3 judge2 write1 office1'],
+  ['사진작가','art4 vision3 design2 body1'],['작곡가','music7 art3'],
+  ['가수·연주자','music6 body2 empathy2'],['배우','art4 empathy3 body2 speech1'],
+  ['번역가','trans7 write3'],['통역사','trans6 speech3 empathy1'],
+  ['아나운서·성우','speech5 persuade2 empathy2 write1'],['유튜버·크리에이터','art3 persuade3 design2 write2'],
+  ['카피라이터','write6 persuade4'],['큐레이터·학예사','art4 write3 judge2 sci1'],
+  ['프로게이머','game8 body2']]],
+ ['영업·판매·고객 서비스',[
+  ['매장 판매원','service6 persuade2 empathy2'],['계산원','service6 calc3 body1'],
+  ['영업 사원','persuade6 empathy2 service1 judge1'],['부동산 중개사','persuade4 law2 service2 empathy2'],
+  ['자동차 영업','persuade5 service3 empathy2'],['온라인 쇼핑몰 운영자','office3 design2 write2 service2 calc1'],
+  ['호텔 프런트','service5 speech2 empathy2 trans1'],['여행 가이드','service3 trans2 speech2 empathy2 drive1'],
+  ['항공 승무원','service4 care2 empathy2 judge2']]],
+ ['음식·미용·생활 서비스',[
+  ['요리사·셰프','craft6 art2 judge1 factory1'],['제과·제빵사','craft6 art2 factory2'],
+  ['바리스타','craft5 service4 empathy1'],['음식점 서빙','service6 body3 empathy1'],
+  ['미용사·헤어 디자이너','craft6 art2 empathy2'],['네일·피부 관리사','craft6 empathy3 art1'],
+  ['반려동물 미용사','craft5 care3 body2'],['웨딩·행사 플래너','office3 empathy3 persuade2 design2']]],
+ ['돌봄·사회복지',[
+  ['요양보호사','care7 empathy2 body1'],['간병인','care7 empathy2 body1'],
+  ['사회복지사','empathy4 office3 care2 judge1'],['아이 돌보미','care6 empathy3 teach1'],
+  ['전업주부·살림','body4 care3 craft3'],['장례지도사','empathy4 craft2 service2 judge2'],
+  ['종교인','empathy5 judge3 persuade2']]],
+ ['운송·물류',[
+  ['택시 기사','drive7 service2 empathy1'],['버스 기사','drive8 service1 judge1'],
+  ['화물차 기사','drive7 body3'],['배달원','drive5 body3 service2'],
+  ['택배 기사','drive4 body4 service2'],['물류 창고 작업원','factory5 body5'],
+  ['항공기 조종사','drive5 judge4 sci1'],['선장·항해사','drive5 judge4 field1'],
+  ['철도·지하철 기관사','drive7 judge3']]],
+ ['제조·생산',[
+  ['생산직(조립)','factory8 body2'],['품질 검사원','factory5 vision4 judge1'],
+  ['기계 조작원','factory7 body2 judge1'],['용접공','craft4 body3 factory3'],
+  ['반도체 공정 엔지니어','factory4 sci3 judge2 code1'],['봉제·섬유 기능공','factory5 craft4 body1'],
+  ['식품 생산직','factory7 craft2 body1'],['자동차 정비사','craft5 body3 judge2'],
+  ['생산 관리자','factory4 judge3 office2 persuade1']]],
+ ['건설·설비·수리',[
+  ['건설 기능공(목수·철근)','field6 body3 craft1'],['전기 기사','field4 craft3 sci2 judge1'],
+  ['배관공','field4 craft4 body2'],['인테리어 시공','craft4 field3 design3'],
+  ['가전·전자 수리 기사','craft5 body2 service2 sci1'],['건설 현장 관리자','field4 judge3 persuade2 office1'],
+  ['중장비 기사','field5 drive4 body1'],['승강기·설비 보수원','field4 craft4 judge2']]],
+ ['농림어업',[
+  ['농업인','field7 body2 judge1'],['축산업자','field5 body3 care2'],
+  ['어업인','field6 body3 drive1'],['임업인·조경사','field5 body3 design2'],
+  ['스마트팜 운영자','field4 code2 sci2 calc2']]],
+ ['보안·군·단순노무',[
+  ['경비원','vision4 body3 service2 judge1'],['보안 관제 요원','vision6 office2 judge2'],
+  ['직업군인','body4 judge3 field2 game1'],['청소원·환경미화원','body6 field3 factory1'],
+  ['건물 관리인','field3 body3 service2 craft2'],['주차 관리원','service4 drive3 body3'],
+  ['가사 도우미','body6 care3 craft1']]]
+];
