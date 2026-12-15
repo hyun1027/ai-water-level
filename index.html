@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 수위와 인류의 남은 영역</title>
+<meta name="claude:search" content="AI 발전을 차오르는 바다로, 21개 인간 역량을 대륙과 섬으로 그린 인터랙티브 지도입니다. 2010년부터 지금까지 시간 막대를 재생하면 실제 AI 사건에 따라 땅이 바깥부터 잠기고, 사람들은 버티거나 이주하거나 낙오하며, 잠긴 땅에서는 AI 로봇이 일합니다. 어두운 바다 위 색칠된 땅과 말풍선이 있는 시뮬레이션형 인포그래픽입니다.">
+<meta name="version" content="1.1">
+<style>
+:root{--fg:#e8eef7;--mut:#7d8aa3;--acc:#ffd166;--blue:#7cc4ff;--org:#ff8a3d}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#0b1020 radial-gradient(ellipse at 50% 0%,#1b2644 0%,#0b1020 65%) fixed;color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 20px 40px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px}
+h1{margin:0;font-size:clamp(22px,3.2vw,34px);font-weight:700}
+.sub{margin:8px 0 0;color:var(--mut);font-size:14px;max-width:660px;line-height:1.55}
+.big{text-align:right;min-width:260px}
+.big .lbl{font-size:15px;color:var(--mut)}
+.big .num{font-size:clamp(44px,7vw,76px);font-weight:800;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.big .meta{font-size:13px;color:var(--mut);margin-top:6px;white-space:nowrap}
+.cap{margin-top:16px;height:166px;overflow:hidden;padding:10px 16px;border-left:3px solid var(--blue);background:linear-gradient(90deg,rgba(124,196,255,.09),transparent)}
+.cap .cd{font-size:13px;line-height:18px;color:var(--blue);font-weight:700}
+.cap .ct,.cap .cs{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.cap .ct{margin-top:3px;font-size:clamp(14px,1.55vw,18px);font-weight:600;line-height:1.45;-webkit-line-clamp:3;line-clamp:3}
+.cap .cs{margin-top:4px;font-size:13px;color:#aebbd0;line-height:1.5;-webkit-line-clamp:2;line-clamp:2}
+@media (max-width:640px){.cap{height:172px}.cap .ct{-webkit-line-clamp:4;line-clamp:4}}
+.cap.show{animation:capin .8s ease-out}
+@keyframes capin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stage{position:relative;margin-top:12px;aspect-ratio:1200/660;border:1px solid #1d2a48;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#123060 0%,#081228 75%)}
+.stage::before{content:'';position:absolute;inset:-40px;background-image:linear-gradient(rgba(94,240,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(94,240,255,.07) 1px,transparent 1px);background-size:40px 40px;animation:drift 16s linear infinite}
+@keyframes drift{to{transform:translate(40px,40px)}}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+#fx{pointer-events:none}
+.sea{font-size:24px;font-weight:800;fill:rgba(124,196,255,.32);text-anchor:middle;letter-spacing:.1em}
+.sea2{font-size:12px;fill:rgba(124,196,255,.5);text-anchor:middle}
+.watg{opacity:.62}
+.wat{fill:#2676dc}
+.bord{fill:none;stroke:rgba(255,255,255,.32);stroke-width:1.1}
+.coast{fill:none;stroke:rgba(150,210,255,.45);stroke-width:1.3}
+.hit{fill:transparent;pointer-events:all;cursor:pointer}
+.hit.on{fill:var(--acc);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{fill-opacity:.08}50%{fill-opacity:.3}}
+.zl{font-size:10.5px;font-weight:600;fill:#eef6ea;text-anchor:middle;paint-order:stroke;stroke:rgba(8,18,40,.75);stroke-width:3px;transition:fill .6s,opacity .6s}
+.zl.wet{fill:#c9d6e6;opacity:.85}
+.zl.gone{fill:#8292a8;opacity:.75;text-decoration:line-through}
+.zl.hid{opacity:0}
+.iname{font-size:14px;font-weight:700;fill:#f3f6fb;text-anchor:middle;paint-order:stroke;stroke:#081228;stroke-width:4px}
+.iname.hl{fill:var(--acc)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;will-change:transform}
+#lab{pointer-events:none}
+.stats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--mut)}
+.stats b{display:inline-block;min-width:2.4em;color:var(--fg);font-variant-numeric:tabular-nums}
+.k.ai{border-radius:2px;background:#e6f2ff;box-shadow:0 0 0 1.5px #5ef0ff}
+.k{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--acc)}
+.k.m{box-shadow:0 0 0 1.5px #fff}
+.k.l{background:#8d97a6;box-shadow:0 0 0 2px var(--org)}
+.k.s{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(200,225,255,.7)}
+.ctrl{display:flex;align-items:flex-start;gap:14px;margin-top:8px}
+.play{flex:none;width:44px;height:44px;margin-top:22px;border-radius:50%;border:1px solid #3a4a6e;background:#16203a;color:var(--fg);font-size:15px;cursor:pointer}
+.play:hover{background:#1f2c4f}
+.spd{flex:none;margin-top:30px;height:28px;padding:0 4px;border:1px solid #3a4a6e;border-radius:6px;background:#16203a;color:var(--fg);font-size:13px;cursor:pointer}
+.track{position:relative;flex:1;padding-top:48px}
+#dots{position:absolute;left:8px;right:8px;top:0;height:48px}
+.ev{position:absolute;width:12px;height:12px;padding:0;border-radius:50%;border:2px solid #0b1020;background:#4f5d78;transform:translateX(-50%);cursor:pointer;transition:background .3s,transform .2s}
+.ev.on{background:var(--blue)}
+.ev:hover,.ev:focus-visible{transform:translateX(-50%) scale(1.35);outline:none}
+.ev.sel{background:var(--acc);transform:translateX(-50%) scale(1.35)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:20px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#3a8dde var(--p,100%),#2a3550 var(--p,100%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(58,141,222,.35)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#2a3550}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:#3a8dde}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff}
+#ticks{position:relative;height:16px;margin:4px 8px 0;font-size:11px;color:var(--mut)}
+#ticks span{position:absolute;transform:translateX(-50%)}
+.date{flex:none;width:76px;margin-top:32px;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.info{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:14px;padding:12px 16px;min-height:52px;border:1px solid #23304d;border-radius:10px;background:rgba(20,28,50,.6);font-size:14px;line-height:1.5}
+.info a{color:var(--blue)}
+.info ul{flex-basis:100%;margin:0;padding-left:18px}
+.d{color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
+.tag{padding:2px 9px;border-radius:999px;background:rgba(255,209,102,.14);color:var(--acc);font-size:12px}
+.src{color:var(--mut);font-size:13px}
+.hint{color:var(--mut)}
+.x{margin-left:auto;width:28px;height:28px;border:1px solid #33415f;border-radius:6px;background:none;color:var(--fg);cursor:pointer}
+.note{margin:10px 0 0;color:var(--mut);font-size:12px;line-height:1.5}
+.tip{position:fixed;z-index:10;pointer-events:none;max-width:330px;padding:9px 11px;border-radius:8px;background:rgba(14,20,38,.96);border:1px solid #2c3a5c;font-size:13px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.tip[hidden]{display:none}
+.tip ul{margin:6px 0 0;padding-left:16px}
+.tip .tm{color:var(--mut);font-size:12px;margin-top:3px}
+.tip i{color:var(--mut);font-style:normal;font-size:12px}
+.s{color:#8fa3bd}.w{color:#8fd0ff}.a{color:var(--acc)}
+@media (max-width:640px){.big{text-align:left}.date{width:60px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div>
+   <h1>AI 수위와 인류의 남은 영역</h1>
+   <p class="sub">2010년, 인류는 하나의 대륙과 다섯 개의 섬에서 저마다의 일을 하며 살고 있었습니다. 그해부터 'AI'라는 바다가 조용히 차오르기 시작했습니다. 계산의 섬이 먼저 잠겼고, 바둑판과 번역의 해안이 사라졌고, 이제 물결은 개발자의 책상과 진료실 문턱까지 밀려왔습니다. 누군가는 더 높은 곳으로 올라가 버텼고, 누군가는 낯선 땅으로 떠났고, 누군가는 끝내 물속으로 사라졌습니다. 그리고 잠긴 땅에서는 지금도 AI가 쉬지 않고 일하고 있습니다. 오늘, 우리에게 남은 땅은 얼마일까요?</p>
+  </div>
+  <div class="big">
+   <div class="lbl">남은 인류 영역</div>
+   <div class="num"><span id="pct">0</span>%</div>
+   <div class="meta" id="meta"></div>
+  </div>
+ </header>
+ <div id="cap" class="cap"></div>
+ <div class="stage">
+  <svg id="land" viewBox="0 0 1200 660" role="img" aria-label="AI의 바다와 인간 역량의 대륙·섬"></svg>
+  <svg id="map" viewBox="0 0 1200 660" aria-hidden="true"></svg>
+  <svg id="fx" viewBox="0 0 1200 660"></svg>
+  <canvas id="pc" aria-hidden="true"></canvas>
+  <svg id="lab" viewBox="0 0 1200 660" aria-hidden="true"></svg>
+ </div>
+ <div class="stats">
+  <span><i class="k"></i>자기 땅에서 버팀 <b id="sA">0</b></span>
+  <span><i class="k m"></i>다른 땅으로 이주 <b id="sM">0</b></span>
+  <span><i class="k l"></i>낙오(물 위를 떠돎) <b id="sL">0</b></span>
+  <span><i class="k s"></i>수장(가라앉음) <b id="sS">0</b></span>
+  <span><i class="k ai"></i>잠긴 땅에서 일하는 AI <b id="sAI">0</b></span>
+  <span>· 땅 안쪽의 밝은 색일수록 어려운 일입니다</span>
+ </div>
+ <div class="ctrl">
+  <button id="play" class="play" type="button" aria-label="재생">▶</button>
+  <select id="spd" class="spd" aria-label="재생 속도" title="재생 속도"><option value="0.25">0.25×</option><option value="0.35" selected>0.35×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select>
+  <div class="track"><div id="dots"></div><input id="t" type="range" min="0" step="1" aria-label="시점 선택"><div id="ticks"></div></div>
+  <div id="date" class="date"></div>
+ </div>
+ <div id="info" class="info"></div>
+ <p class="note">땅 넓이는 높이(인간 고유도)에 비례 · 땅마다 5구역(각 20%) · 사건마다 AI가 바깥부터 몇 번째 구역의 일까지 해냈는지 기록하고, 그 시점까지 가장 깊이 닿은 구역까지 잠김 · 가장 안쪽 구역은 어느 땅도 잠기지 않음 · 처음 거주자는 쉬운 일의 땅에 많고, 어려운 일의 땅일수록 적음 ·지도에는 물가에 맞닿은 구역 이름만 보이고, 땅에 마우스를 올리면 다섯 구역이 모두 보임 ·남은 인류 영역 = 높이로 가중한 남은 면적 · v1.1</p>
+</div>
+<div id="tip" class="tip" hidden></div>
+<script src="data.js"></script>
+<script>
+(function(){
+'use strict';
+const W=1200,H=660,S=6,GW=W/S,GH=H/S,NS='http://www.w3.org/2000/svg',TAU=Math.PI*2;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const START=2010*12;
+const mIdx=d=>{const p=d.split('-').map(Number);return p[0]*12+p[1]-1-START;};
+const fmt=i=>{const a=START+i;return Math.floor(a/12)+'.'+String(a%12+1).padStart(2,'0');};
+const kfmt=i=>{const a=START+i;return Math.floor(a/12)+'년 '+(a%12+1)+'월';};
+let seed=11;const rand=()=>(seed=seed*16807%2147483647)/2147483647;
+
+const NZ=5,DENS=4.6;
+const pw=h=>h<=40?1:Math.max(.12,1-.85*(h-40)/57); // 어려운 일의 땅일수록 처음 거주자가 적다
+const BANDS=Array.from({length:NZ},(_,z)=>[z/NZ,(z+1)/NZ]);
+const zk=(k,n)=>Math.min(NZ-1,Math.floor(k*NZ/n));
+const C0={x:640,y:340,sx:1.15,sy:.88};
+const ISL={calc:[140,118],game:[150,548],speech:[1122,345],vision:[1100,135],trans:[1095,555]};
+const RING=['judge','empathy'],SECT=['office','write','design','art','music','teach','persuade','law','med','sci','math','code','drive','body'],KA=190;
+const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?a:b);};
+
+const regs=PEAKS.map((p,i)=>Object.assign({},p,{idx:i,zones:(typeof ZONES!=='undefined'&&ZONES[p.id]&&ZONES[p.id].length===NZ)?ZONES[p.id]:['바깥 땅','둘째 땅','가운데 땅','넷째 땅','핵심 땅'],cells:[],f:[rand()*TAU,rand()*TAU,rand()*TAU]}));
+const byId={};regs.forEach(g=>{byId[g.id]=g;});
+const pname=id=>byId[id]?byId[id].name:id;
+const islands=regs.filter(g=>ISL[g.id]);
+islands.forEach(g=>{g.kind='isl';g.ix=ISL[g.id][0];g.iy=ISL[g.id][1];g.R=Math.sqrt(g.h*KA/Math.PI);});
+const ring=RING.map(id=>byId[id]).filter(Boolean);ring.forEach(g=>{g.kind='ring';});
+const sk=g=>{const i=SECT.indexOf(g.id);return i<0?99:i;};
+const sect=regs.filter(g=>!g.kind).sort((a,b)=>sk(a)-sk(b));sect.forEach(g=>{g.kind='sect';});
+const CT=ring.concat(sect).reduce((s,g)=>s+g.h,0)||1;
+C0.R=Math.sqrt(CT*KA/(Math.PI*C0.sx*C0.sy));
+const RB=[],SB=[];
+{let acc=0;ring.forEach(g=>{acc+=g.h;RB.push(Math.sqrt(acc/CT));});}
+{const st=sect.reduce((s,g)=>s+g.h,0)||1;let acc=0;sect.forEach(g=>{acc+=g.h;SB.push(acc/st);});}
+const A0=-Math.PI*.62;
+const BUMPS=[[-2.4,.2,.17],[.2,.14,.13],[1.55,-.17,.11],[2.7,.14,.1],[-.9,-.15,.1],[-1.6,.1,.08],[.95,.09,.07],[-2.95,-.1,.08],[2.15,-.08,.06]];
+const cr0=a=>1+.08*Math.sin(3*a+.5)+.05*Math.sin(5*a+1.3)+.03*Math.sin(7*a+2.1);
+const cr=a=>{let v=cr0(a)+.02*Math.sin(11*a+.7)+.012*Math.sin(17*a+1.9);for(const b of BUMPS){const d=Math.atan2(Math.sin(a-b[0]),Math.cos(a-b[0]));v+=b[1]*Math.exp(-d*d/(2*b[2]*b[2]));}return v;};
+const cn=(x,y)=>.06*Math.sin(x*.029+y*.011+.3)+.045*Math.sin(x*.012-y*.037+1.2)+.03*Math.sin((x+y)*.051+.4)+.018*Math.sin(x*.093-y*.071);
+const wob=r=>.12*Math.sin(r/35+1.7)+.06*Math.sin(r/14+.6);
+const rbN=(k,a)=>RB[k]*(1+.05*Math.sin((4+k)*a+1+k)+.035*Math.sin((9+k)*a+2*k));
+const irad=(g,a)=>g.R*(1+.1*Math.sin(3*a+g.f[0])+.06*Math.sin(5*a+g.f[1])+.04*Math.sin(2*a+g.f[2]));
+const cpt=(a,rn)=>{const d=rn*C0.R*cr(a);return [C0.x+d*Math.cos(a)*C0.sx,C0.y+d*Math.sin(a)*C0.sy];};
+const cpt0=(a,rn)=>{const d=rn*C0.R*cr0(a);return [C0.x+d*Math.cos(a)*C0.sx,C0.y+d*Math.sin(a)*C0.sy];};
+const ISLETS=[[-2,1.22,11],[-1.15,1.2,9],[.9,1.2,12],[1.3,1.24,8],[2.2,1.2,10],[-.3,1.2,9],[3.05,1.16,8],[-2.7,1.18,7]].map(o=>{const p=cpt(o[0],o[1]);return {x:p[0],y:p[1],r:o[2],f:o[0]*3.1};});
+const inIslet=(x,y)=>ISLETS.some(o=>{const ex=x-o.x,ey=y-o.y;return Math.hypot(ex,ey)<o.r*(1+.3*Math.sin(3*Math.atan2(ey,ex)+o.f));});
+const FJ=[];let FT=[C0.x,C0.y];
+if(sect.length>1&&ring.length){
+ const kf=Math.max(0,Math.min(SB.length-2,sect.findIndex(g=>g.id==='teach'))),Ab=A0+SB[kf]*TAU;let t0=-1;
+ for(let t=.1;t<=1.5;t+=.006){
+  let a=Ab;for(let it=0;it<3;it++)a=Ab-wob(t*C0.R*cr(a));a+=.035*Math.sin(t*17);
+  if(t<rbN(ring.length-1,a)*cr0(a)/cr(a)-.035)continue;
+  if(t0<0)t0=t;
+  const p=cpt(a,t);FJ.push([p[0],p[1],5.5+5.5*Math.min(1,(t-t0)/(1-t0))]);
+ }
+ if(FJ.length)FT=[FJ[0][0],FJ[0][1]];
+}
+const FB=FJ.reduce((b,f)=>[Math.min(b[0],f[0]-f[2]),Math.min(b[1],f[1]-f[2]),Math.max(b[2],f[0]+f[2]),Math.max(b[3],f[1]+f[2])],[1e9,1e9,-1e9,-1e9]);
+const inFjord=(x,y)=>{if(x<FB[0]||y<FB[1]||x>FB[2]||y>FB[3])return false;for(const f of FJ){const dx=x-f[0],dy=y-f[1];if(dx*dx+dy*dy<f[2]*f[2])return true;}return false;};
+function regionAt(x,y){
+ for(const g of islands){const dx=x-g.ix,dy=y-g.iy;if(Math.hypot(dx,dy)<irad(g,Math.atan2(dy,dx)))return g.idx;}
+ const dx=(x-C0.x)/C0.sx,dy=(y-C0.y)/C0.sy,r=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
+ if(inFjord(x,y)||r/(C0.R*cr(a))>=1+cn(x,y)&&!inIslet(x,y))return -1;
+ const rn0=r/(C0.R*cr0(a));
+ for(let k=0;k<ring.length;k++)if(rn0<rbN(k,a))return ring[k].idx;
+ if(!sect.length)return ring.length?ring[ring.length-1].idx:-1;
+ let u=((a+wob(r)-A0)/TAU)%1;if(u<0)u+=1;
+ for(let k=0;k<sect.length;k++)if(u<SB[k])return sect[k].idx;
+ return sect[sect.length-1].idx;
+}
+
+const grid=new Int16Array(GW*GH);
+for(let gy=0;gy<GH;gy++)for(let gx=0;gx<GW;gx++){const id=regionAt(gx*S+S/2,gy*S+S/2),c=gy*GW+gx;grid[c]=id;if(id>=0)regs[id].cells.push(c);}
+const nb=c=>{const x=c%GW,y=(c/GW)|0,o=[];if(x>0)o.push(c-1);if(x<GW-1)o.push(c+1);if(y>0)o.push(c-GW);if(y<GH-1)o.push(c+GW);return o;};
+const cxy=c=>[(c%GW)*S+S/2,((c/GW)|0)*S+S/2];
+const rectD=c=>'M'+(c%GW)*S+' '+((c/GW)|0)*S+'h6.4v6.4h-6.4z';
+const atSea=c=>{const x=c%GW,y=(c/GW)|0;return x===0||y===0||x===GW-1||y===GH-1||nb(c).some(o=>grid[o]<0);};
+{ // 바다에 닿지 않는 작은 조각은 둘러싼 땅에 합친다
+ const seen=new Uint8Array(GW*GH),parts=[],big={};
+ for(let c0=0;c0<GW*GH;c0++){
+  if(grid[c0]<0||seen[c0])continue;
+  const id=grid[c0],cs=[c0];let sea=false;seen[c0]=1;
+  for(let h=0;h<cs.length;h++){const c=cs[h];if(!sea&&atSea(c))sea=true;for(const o of nb(c))if(!seen[o]&&grid[o]===id){seen[o]=1;cs.push(o);}}
+  const p={id,cs,sea};parts.push(p);if(!big[id]||cs.length>big[id].cs.length)big[id]=p;
+ }
+ parts.forEach(p=>{
+  if(p===big[p.id]||p.sea)return;
+  const cnt={};p.cs.forEach(c=>nb(c).forEach(o=>{const v=grid[o];if(v>=0&&v!==p.id)cnt[v]=(cnt[v]||0)+1;}));
+  let best=-1,bn=0;for(const v in cnt)if(cnt[v]>bn){bn=cnt[v];best=+v;}
+  if(best>=0)p.cs.forEach(c=>{grid[c]=best;});
+ });
+ regs.forEach(g=>{g.cells=[];});
+ for(let c=0;c<GW*GH;c++)if(grid[c]>=0)regs[grid[c]].cells.push(c);
+}
+// 침수 순서: 바다와 맞닿은 칸에서 시작해 이웃 칸으로만 번진다 (어느 시점이든 물은 바다와 이어져 있음)
+const COST=new Float64Array(GW*GH),DD=new Float64Array(GW*GH),DN=new Uint8Array(GW*GH);
+for(let c=0;c<GW*GH;c++)if(grid[c]>=0){const p=cxy(c);COST[c]=Math.max(.15,1+.55*Math.sin(p[0]*.047+p[1]*.031)+.4*Math.sin(p[0]*.023-p[1]*.058+2)+.3*rand());}
+function grow(g){
+ const hd=[],hc=[],order=[];
+ const push=(d,c)=>{let i=hd.length;hd.push(d);hc.push(c);while(i){const p=(i-1)>>1;if(hd[p]<=d)break;hd[i]=hd[p];hc[i]=hc[p];i=p;}hd[i]=d;hc[i]=c;};
+ const pop=()=>{const c0=hc[0],d=hd.pop(),c=hc.pop(),n=hd.length;if(n){let i=0;for(;;){const l=2*i+1;if(l>=n)break;const m=l+1<n&&hd[l+1]<hd[l]?l+1:l;if(hd[m]>=d)break;hd[i]=hd[m];hc[i]=hc[m];i=m;}hd[i]=d;hc[i]=c;}return c0;};
+ g.cells.forEach(c=>{DD[c]=1e9;DN[c]=0;});
+ let seeds=g.cells.filter(atSea);
+ if(!seeds.length&&g.cells.length){let b=g.cells[0],bd=1e12;g.cells.forEach(c=>{const p=cxy(c),d=(p[0]-FT[0])**2+(p[1]-FT[1])**2;if(d<bd){bd=d;b=c;}});seeds=[b];}
+ seeds.forEach(c=>{const p=cxy(c),d=2.2*(1+Math.sin(p[0]*.019+p[1]*.013+g.idx*1.7))+.6*rand();DD[c]=d;push(d,c);});
+ while(hd.length){
+  const d=hd[0],c=pop();
+  if(DN[c]||d>DD[c])continue;
+  DN[c]=1;order.push(c);
+  for(const o of nb(c)){if(grid[o]!==g.idx||DN[o])continue;const nd=d+COST[o];if(nd<DD[o]){DD[o]=nd;push(nd,o);}}
+ }
+ if(order.length<g.cells.length)g.cells.forEach(c=>{if(!DN[c])order.push(c);});
+ return order;
+}
+const circD=c=>{const p=cxy(c);return 'M'+(p[0]-4.7).toFixed(1)+' '+p[1]+'a4.7 4.7 0 1 0 9.4 0a4.7 4.7 0 1 0-9.4 0';};
+regs.forEach(g=>{g.order=grow(g);g.n=g.order.length;g.rs=g.order.map(rectD);g.ws=g.order.map(circD);});
+
+const events=EVENTS.map(e=>Object.assign({},e,{i:mIdx(e.date),cov:e.z?Math.max(1,Math.min(NZ-1,e.z))/NZ:byId[e.peak]&&e.level>=byId[e.peak].h?.8:.4})).sort((a,b)=>a.i-b.i);
+regs.forEach(g=>{g.ev=events.filter(e=>e.peak===g.id);});
+const now=new Date();
+const END=Math.max(now.getFullYear()*12+now.getMonth()-START,events.length?events[events.length-1].i:1);
+const TOTAL=regs.reduce((s,g)=>s+g.h,0)||1;
+const TC=regs.map(()=>0),DC=regs.map(()=>0);
+
+const map=$('map'),fx=$('fx'),landSvg=$('land');
+landSvg.innerHTML='<defs><filter id="goo" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur stdDeviation="2.6"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -8"/></filter>'+
+ '<filter id="gooL" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -8" result="g"/><feMorphology in="g" operator="dilate" radius="1.4" result="d"/><feFlood flood-color="#b5e2ff" flood-opacity=".6"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="g"/></feMerge></filter>'+
+ '<clipPath id="cc"><path d="'+regs.filter(g=>g.kind!=='isl').map(g=>g.order.map(rectD).join('')).join('')+'"/></clipPath></defs>'+
+ '<text x="150" y="335" class="sea">AI의 바다</text><text x="150" y="358" class="sea2">물이 덮은 곳 = AI가 해낼 수 있게 된 일</text>';
+const land=mk('g',{filter:'url(#gooL)'},landSvg),watg=mk('g',{class:'watg'},map);
+regs.forEach(g=>{
+ const d=Array(NZ).fill(''),hue=92+(g.idx*37)%60;
+ g.order.forEach((c,k)=>{d[zk(k,g.n)]+=rectD(c);});
+ d.forEach((s,z)=>{if(s)mk('path',{d:s,fill:'hsl('+hue+',32%,'+(22+z*5.2)+'%)'},land);});
+ g.wat=mk('path',{class:'wat'},watg);g.lastF=-1;
+});
+{
+ let bd='';
+ for(let k=0;k<ring.length;k++)for(let j=0;j<=96;j++){const a=j/96*TAU,p=cpt0(a,rbN(k,a));bd+=(j?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);}
+ if(sect.length>1)[0].concat(SB.slice(0,-1)).forEach(f=>{
+  const Ab=A0+f*TAU;let on=false;
+  for(let t=0;t<=1.32;t+=.012){
+   let a=Ab;for(let it=0;it<2;it++)a=Ab-wob(t*C0.R*cr(a));
+   if(ring.length&&t*cr(a)/cr0(a)<rbN(ring.length-1,a))continue;
+   const p=cpt(a,t);bd+=(on?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);on=true;
+  }
+ });
+ mk('path',{d:bd,class:'bord','clip-path':'url(#cc)'},landSvg);
+}
+
+const hits=mk('g',{},fx),lab=mk('g',{},$('lab'));
+regs.forEach(g=>{g.hit=mk('path',{d:g.rs.join(''),class:'hit'},hits);});
+const meanXY=cs=>{let x=0,y=0;cs.forEach(c=>{const p=cxy(c);x+=p[0];y+=p[1];});return [x/cs.length,y/cs.length];};
+const near=(cs,tx,ty)=>{let b=cs[0],bd=1e12;cs.forEach(c=>{const p=cxy(c),d=(p[0]-tx)*(p[0]-tx)+(p[1]-ty)*(p[1]-ty);if(d<bd){bd=d;b=c;}});return cxy(b);};
+const mdist=(cs,ox,oy)=>cs.reduce((s,c)=>{const p=cxy(c);return s+Math.hypot(p[0]-ox,p[1]-oy);},0)/cs.length;
+regs.forEach(g=>{
+ if(!g.n){g.zl=[];g.nm=mk('text',{x:-99,y:-99},lab);return;}
+ const zc=Array.from({length:NZ},()=>[]);g.order.forEach((c,k)=>zc[zk(k,g.n)].push(c));
+ let pos,np;
+ if(g.kind==='isl'){
+  pos=zc.map((cs,z)=>{if(!cs.length)return [-99,-99];const a=Math.PI/2-z*1.3,rd=mdist(cs,g.ix,g.iy);return near(cs,g.ix+rd*Math.cos(a),g.iy+rd*Math.sin(a));});
+  np=[g.ix,g.iy-irad(g,-Math.PI/2)-10];
+ }else if(g.kind==='sect'){
+  pos=zc.map(cs=>{if(!cs.length)return [-99,-99];const m=meanXY(cs);return near(cs,m[0],m[1]);});
+  const m=meanXY(g.cells);let dx=m[0]-C0.x,dy=m[1]-C0.y;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;
+  let x=m[0],y=m[1];
+  for(let s=0;s<500;s+=3){x=m[0]+dx*s;y=m[1]+dy*s;const gx=Math.floor(x/S),gy=Math.floor(y/S);if(gx<0||gy<0||gx>=GW||gy>=GH||grid[gy*GW+gx]<0)break;}
+  np=[x+dx*14,y+dy*14+(dy>0?10:0)];
+ }else{
+  const k=ring.indexOf(g),th=k%2?-Math.PI/2:Math.PI/2;
+  pos=zc.map((cs,z)=>{if(!cs.length)return [-99,-99];const a=th+(z-2)*.5,rd=mdist(cs,C0.x,C0.y);return near(cs,C0.x+rd*Math.cos(a),C0.y+rd*Math.sin(a));});
+  if(k===0)np=[C0.x,C0.y-8];
+  else{const a=th+1.25,rd=mdist(g.cells,C0.x,C0.y);np=near(g.cells,C0.x+rd*Math.cos(a),C0.y+rd*Math.sin(a));}
+ }
+ g.zl=g.zones.map((nm,z)=>{const t=mk('text',{x:pos[z][0].toFixed(1),y:(pos[z][1]+4).toFixed(1),class:'zl'},lab);t.textContent=nm;t.cls='';return t;});
+ g.nm=mk('text',{x:np[0].toFixed(1),y:np[1].toFixed(1),class:'iname'},lab);g.nm.textContent=g.name;
+});
+
+const COLORS=['#ffd166','#ff8fa3','#9be7a5','#ffb27a','#f6c1ff','#f3f6fb'];
+const people=[];
+regs.forEach(g=>{if(!g.n)return;const np=Math.max(3,Math.round(g.n*pw(g.h)/DENS));for(let k=0;k<np;k++){
+ const c=cxy(g.order[0]);
+ people.push({ci:Math.floor(rand()*COLORS.length),home:g.idx,dest:g.idx,u:.03+.94*(k+rand())/np,a:rand(),s2:rand(),s3:rand(),s4:rand(),jx:(rand()-.5)*4,jy:(rand()-.5)*3,ph:rand()*TAU,fate:'home',x:c[0],y:c[1],sx:c[0],sy:c[1],fx:0,fy:0,tx:c[0],ty:c[1],t:1,dur:1,jump:0,h:0,delay:0,sk:0});
+}});
+// 잠긴 땅에 들어와 일하는 AI: 물이 그 칸에 닿으면 나타난다
+const AIDENS=12,bots=[];
+regs.forEach(g=>{if(!g.n||!g.ev.length)return;const m=Math.max(1,Math.round(.8*g.n/AIDENS));for(let k=0;k<m;k++){const ci=Math.min(g.n-1,Math.floor((k+rand())/m*.8*g.n)),p=cxy(g.order[ci]);bots.push({g:g.idx,k:ci,x:p[0]+(rand()-.5)*3,y:p[1]+(rand()-.5)*3,ph:rand()*TAU,a:0,sx:p[0],sy:p[1]});}});
+bots.sort((a,b)=>a.y-b.y);
+const aiOn=(arr,gi)=>bots.reduce((s,b)=>s+((gi===undefined||b.g===gi)&&arr[b.g]*regs[b.g].n-b.k>2?1:0),0);
+const AI_LINES=['「{zone}」 처리 중…','{zone} 완료 ✓','작업 대기열 1,024건','24시간 가동 중','오차율 0.3%','다음 작업 불러오는 중','{zone}, 자동화 완료','처리 속도 ×100','휴식 필요 없음','모델 업데이트 중','오늘 처리 10만 건','「{zone}」 맡았습니다'];
+const cv=$('pc'),ctx=cv.getContext('2d'),SPR={},dl=[],sAI=$('sAI');let K=0,tS=0,actN=-1;
+function botSpr(f){
+ const c=document.createElement('canvas');c.width=Math.ceil(12*K);c.height=Math.ceil(13*K);
+ const x=c.getContext('2d');x.setTransform(K,0,0,K,6*K,11*K);x.lineJoin='round';x.lineCap='round';
+ x.beginPath();x.ellipse(0,-.6,4.4,1.1,0,0,TAU);x.strokeStyle='rgba(94,240,255,.5)';x.lineWidth=.6;x.stroke();
+ x.strokeStyle='#9fb6d0';x.lineWidth=.9;x.beginPath();
+ x.moveTo(-2.3,-3.8);x.lineTo(-3.9,f?-6.2:-2.3);x.moveTo(2.3,-3.8);x.lineTo(3.9,f?-2.3:-6.2);x.stroke();
+ x.beginPath();x.moveTo(0,-8.3);x.lineTo(0,-9.5);x.lineWidth=.7;x.stroke();
+ x.beginPath();x.arc(0,-9.9,.8,0,TAU);x.fillStyle=f?'#ffd166':'#5ef0ff';x.fill();
+ x.strokeStyle='#0b1020';x.lineWidth=.6;
+ x.beginPath();rrect(x,-2.3,-4.7,4.6,3.6,1);x.fillStyle='#b9d3ef';x.fill();x.stroke();
+ x.beginPath();rrect(x,-2.9,-8.4,5.8,3.7,1.2);x.fillStyle='#e6f2ff';x.fill();x.stroke();
+ x.fillStyle='#14324f';x.fillRect(-2.1,-7.5,4.2,1.7);
+ x.fillStyle='#5ef0ff';x.fillRect(-1.6,-7.1,1,.9);x.fillRect(.6,-7.1,1,.9);
+ return c;
+}
+function spr(col,line,lw,mode){ // mode 0 서 있음, 1 튜브(낙오), 2 가라앉는 중
+ const c=document.createElement('canvas');c.width=Math.ceil(12*K);c.height=Math.ceil(13*K);
+ const x=c.getContext('2d');x.setTransform(K,0,0,K,6*K,11*K);x.lineJoin='round';
+ if(mode){x.save();x.beginPath();x.rect(-6,-11,12,8.6);x.clip();}
+ x.beginPath();x.arc(0,-7.5,1.9,0,TAU);
+ x.moveTo(-2.4,.2);x.lineTo(-2.4,-3.1);x.quadraticCurveTo(-2.4,-5.3,0,-5.3);x.quadraticCurveTo(2.4,-5.3,2.4,-3.1);x.lineTo(2.4,.2);x.closePath();
+ x.fillStyle=col;x.fill();x.strokeStyle=line;x.lineWidth=lw;x.stroke();
+ if(mode)x.restore();
+ else{x.beginPath();x.moveTo(0,.5);x.lineTo(0,-2.1);x.lineWidth=.8;x.stroke();}
+ if(mode){x.beginPath();x.ellipse(0,-2.4,4.6,1.1,0,0,TAU);x.strokeStyle='rgba(200,225,255,.6)';x.lineWidth=.6;x.stroke();}
+ if(mode===1){x.beginPath();x.ellipse(0,-2.6,3.7,1.5,0,0,TAU);x.strokeStyle='#ff8a3d';x.lineWidth=1.4;x.stroke();}
+ return c;
+}
+function fit(){
+ const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.max(60,Math.round(r.width*d)),h=Math.max(33,Math.round(r.height*d));
+ if(w===cv.width&&h===cv.height&&K)return;
+ cv.width=w;cv.height=h;K=w/W;
+ SPR.n=COLORS.map(c=>spr(c,'#0b1020',.8,0));SPR.m=COLORS.map(c=>spr(c,'#ffffff',1.1,0));
+ SPR.l=spr('#8d97a6','#0b1020',.8,1);SPR.s=spr('#4a5a72','#0b1020',.8,2);SPR.ai=[botSpr(0),botSpr(1)];
+ if(ready)draw(tS);
+}
+const rrect=(c,x,y,w,h,r)=>{c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();};
+function draw(s){
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(K,0,0,K,0,0);
+ let act=0;
+ for(const b of bots){
+  const g=regs[b.g],f=DC[b.g]*g.n-b.k;
+  if(f<=2){b.a=0;continue;}
+  b.a=Math.min(1,(f-2)/8);act++;
+  b.sx=b.x;b.sy=b.y+Math.sin(s*2.2+b.ph)*.7;
+  ctx.globalAlpha=b.a;ctx.drawImage(SPR.ai[Math.floor(s*2.5+b.ph)&1],b.sx-6,b.sy-11,12,13);
+ }
+ ctx.globalAlpha=1;
+ if(act!==actN){actN=act;if(sAI)sAI.textContent=act;}
+ if(dl.length!==people.length){dl.length=0;people.forEach(q=>dl.push(q));}
+ for(let i=1;i<dl.length;i++){const q=dl[i];let j=i-1;while(j>=0&&dl[j].sy>q.sy){dl[j+1]=dl[j];j--;}dl[j+1]=q;}
+ ctx.strokeStyle='#c8e1ff';
+ for(const q of dl){
+  if(q.fate==='sunk'){
+   const k=q.sk;
+   if(k>1.8){ctx.globalAlpha=.45*Math.min(1,(k-1.8)/1.5);ctx.lineWidth=.7;ctx.beginPath();ctx.ellipse(q.sx,q.sy-2.4,2.8,1,0,0,TAU);ctx.stroke();}
+   if(k>.5&&k<3.7){const ph=((k-.5)%1.6)/1.6;ctx.globalAlpha=.9*(1-ph);ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(q.sx,q.sy-2.4,1.5+12*ph,.6+4.6*ph,0,0,TAU);ctx.stroke();}
+   const p=Math.min(1,Math.max(0,(k-.6)/2.4));
+   if(p<1){ctx.globalAlpha=1-p;ctx.drawImage(k<0?SPR.l:SPR.s,q.sx-6,q.sy-11+5*p,12,13);}
+   ctx.globalAlpha=1;continue;
+  }
+  const sc=1+q.h/40,sp=q.fate==='lost'?SPR.l:q.fate==='move'?SPR.m[q.ci]:SPR.n[q.ci];
+  ctx.drawImage(sp,q.sx-6*sc,q.sy-11*sc,12*sc,13*sc);
+ }
+ ctx.font='700 10px system-ui,"Malgun Gothic",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ for(const b of bubs){
+  if(!b.q)continue;
+  if(b.k==='ai'&&!b.q.a){b.q=null;continue;}
+  if(!b.w)b.w=ctx.measureText(b.t).width+12;
+  ctx.globalAlpha=Math.max(0,Math.min(1,b.life/.3,(BLIFE-b.life)/.2));
+  const tx=b.q.sx,y=b.q.sy-13,x=Math.max(b.w/2+3,Math.min(W-b.w/2-3,tx));
+  ctx.fillStyle=BCOL[b.k]||'#eef3fa';ctx.beginPath();rrect(ctx,x-b.w/2,y-15,b.w,15,5);ctx.moveTo(tx-3,y-.5);ctx.lineTo(tx+3,y-.5);ctx.lineTo(tx,y+4);ctx.closePath();ctx.fill();
+  ctx.fillStyle=b.k==='sunk'?'#33415c':b.k==='ai'?'#7cf3ff':'#0b1020';ctx.fillText(b.t,x,y-7.3);
+ }
+ ctx.globalAlpha=1;
+}
+function spot(g,u,q){const c=g.order[Math.max(0,Math.min(g.n-1,Math.floor(u*g.n)))],p=cxy(c);return [p[0]+q.jx,p[1]+q.jy];}
+const LINES={
+ adapt:['안쪽으로!','더 배우면 돼','버텨 보자','한 단계 더 올라가자','AI를 도구로 쓰자','이번엔 더 깊이 파자','「{zone}」 쪽으로!','기초부터 다시','남은 일은 더 어려워'],
+ move:['다른 땅으로!','새로 시작하자','{dest} 땅은 아직 넓대','{dest} 땅으로 가자','짐 싸자','처음부터 다시 배우자','저기는 아직 사람이 필요하대','늦기 전에 옮기자','{dest}? 해 본 적 없는데…'],
+ lost:['어…?','못 따라가겠어','여기까지인가…','살려줘!','내 일이 없어졌어','어디로 가야 하지','배울 시간이 없었어','기다려 줘!','물이 너무 빨라'],
+ sunk:['……','따라가지 못했어','시간이 너무 빨랐어','조금만 더 시간이 있었다면','안녕…','다들 잘 버텨'],
+ home:['다시 돌아왔다!','물이 빠졌다!','내 자리다','휴, 살았다'],
+ edge:['물이 발밑까지 왔어','다음은 우리 차례일까','AI가 이것까지 하네','공부 좀 해 둘걸','슬슬 준비해야 하나','바닷물이 짜다…'],
+ calm:['오늘도 출근','아직은 괜찮아','여긴 아직 조용해','뉴스 봤어?','AI가 또 뭘 했대','점심 뭐 먹지'],
+ crowd:['여기도 붐비네','자리 좀 내 줘요','다들 이리로 오네','땅이 좁아졌어','발 디딜 틈이 없네','줄이 너무 길어'],
+ arrived:['여기서 다시 시작','새 일 배우는 중','생각보다 할 만해','텃세가 좀 있네','{land}에서 왔어요','여기선 신입이야'],
+ lostIdle:['누가 좀…','저기 땅이 보여','튜브가 무거워','아직 떠 있어','손 좀 잡아 줘','어디로 헤엄치지'],
+ adaptIdle:['어려워도 해볼 만해','AI랑 같이 일하는 중','더 깊이 배우는 중','버티는 게 일이야','물이 또 올라오네']
+};
+const BCOL={lost:'#ffd9bf',lostIdle:'#ffd9bf',sunk:'#b9c7da',adapt:'#fff1bd',adaptIdle:'#fff1bd',move:'#ffffff',arrived:'#ffffff',edge:'#d9ecff',crowd:'#ffe8e8',ai:'#0f2c47'};
+const BLIFE=2.4,bubs=Array.from({length:8},()=>({q:null,life:0,t:'',w:0,k:''}));
+let ready=false;
+function bubble(q,kind,text){
+ if(!ready)return false;const b=bubs.find(b=>!b.q);if(!b)return false;
+ for(const o of bubs)if(o.q&&Math.abs(o.q.sx-q.sx)<80&&Math.abs(o.q.sy-q.sy)<24)return false;
+ b.t=text;b.k=kind;b.w=0;b.q=q;b.life=BLIFE;return true;
+}
+function shout(q,kind){
+ const dg=regs[q.dest],hg=regs[q.home];
+ let L=LINES[kind]||LINES.calm;
+ if(kind==='region')L=(typeof TALK!=='undefined'&&TALK[dg.id])||LINES.calm;
+ return bubble(q,kind,L[Math.floor(Math.random()*L.length)].replace('{dest}',dg.name).replace('{land}',hg.name).replace('{zone}',dg.zones[Math.min(NZ-1,Math.floor((q.zu||0)*NZ))]));
+}
+function chatter(){
+ if(bots.length&&Math.random()<.3)for(let k=0;k<8;k++){
+  const b=bots[Math.floor(Math.random()*bots.length)];if(b.a<.9)continue;
+  const g=regs[b.g];
+  if(bubble(b,'ai',AI_LINES[Math.floor(Math.random()*AI_LINES.length)].replace('{zone}',g.zones[zk(b.k,g.n)])))return;
+ }
+ for(let k=0;k<12;k++){
+  const q=people[Math.floor(Math.random()*people.length)];
+  if(q.t<1)continue;
+  let kind;
+  if(q.fate==='sunk'){if(q.sk<0||q.sk>2.5)continue;kind='sunk';}
+  else if(q.fate==='lost')kind='lostIdle';
+  else if(q.fate==='move')kind=Math.random()<.5?'arrived':regs[q.dest].crowd>.45?'crowd':'region';
+  else if(q.fate==='adapt')kind=Math.random()<.5?'adaptIdle':'region';
+  else{const g=regs[q.home],c=TC[g.idx];kind=g.crowd>.45?'crowd':c>0&&q.u-c<.15?'edge':Math.random()<.55?'region':'calm';}
+  if(shout(q,kind))return;
+ }
+}
+const sA=$('sA'),sM=$('sM'),sL=$('sL'),sS=$('sS');
+function counts(){const c={home:0,adapt:0,move:0,lost:0,sunk:0};people.forEach(q=>{c[q.fate]++;});return c;}
+function go(q,f,di,x,y){
+ const changed=f!==q.fate,far=di!==q.dest;
+ if(!changed&&!far&&Math.abs(q.tx-x)<.5&&Math.abs(q.ty-y)<.5)return;
+ q.fx=q.x;q.fy=q.y;q.tx=x;q.ty=y;q.t=0;q.dest=di;
+ const d=Math.hypot(x-q.x,y-q.y);
+ q.dur=f==='lost'||f==='sunk'?1.8:far?1.1+d/420:.6+d/110;q.jump=far?12+d*.07:0;q.delay=rand()*.7;
+ if(changed){q.fate=f;q.sk=f==='sunk'?-(q.delay+q.dur):0;if(Math.random()<(f==='sunk'?.6:.4))shout(q,f);}
+}
+function plan(){
+ const cand=regs.filter(o=>o.n&&TC[o.idx]<.8);
+ people.forEach(q=>{
+  const g=regs[q.home],c=TC[q.home];
+  const f=q.u>=c?'home':q.a>=.7?'adapt':q.a>=.4?'move':c-q.u>.35?'sunk':'lost';
+  let d=g,u=q.u;
+  if(f==='adapt')u=c+(1-c)*(.08+.88*q.s2);
+  else if(f==='move'){
+   const list=cand.filter(o=>o!==g&&TC[o.idx]<c);
+   if(list.length){const ws=list.map(o=>(1-TC[o.idx])*o.n*Math.pow(pw(o.h),3));let acc=q.s3*ws.reduce((a,b)=>a+b,0);d=list[list.length-1];for(let j=0;j<list.length;j++){acc-=ws[j];if(acc<=0){d=list[j];break;}}}
+   else d=regs.filter(o=>o.n).reduce((m,o)=>TC[o.idx]<TC[m.idx]?o:m);
+   u=TC[d.idx]+(1-TC[d.idx])*(.05+.9*q.s4);
+  }
+  const pt=spot(d,u,q);q.zu=u;
+  go(q,f,d.idx,pt[0],pt[1]);
+ });
+ regs.forEach(g=>{g.res=0;});people.forEach(q=>{if(q.fate!=='lost'&&q.fate!=='sunk')regs[q.dest].res++;});
+ regs.forEach(g=>{g.crowd=g.res/Math.max(1,g.n*(1-TC[g.idx]));});
+ const c=counts();sA.textContent=c.home+c.adapt;sM.textContent=c.move;sL.textContent=c.lost;sS.textContent=c.sunk;
+}
+function animate(dt,s){
+ let busy=false;
+ people.forEach(q=>{
+  if(q.t<1){
+   if(q.delay>0)q.delay-=dt;
+   else{
+    q.t=Math.min(1,q.t+dt/q.dur);
+    const u=q.t,e=u<.5?2*u*u:1-Math.pow(2-2*u,2)/2;
+    q.x=q.fx+(q.tx-q.fx)*e;q.y=q.fy+(q.ty-q.fy)*e;q.h=Math.sin(Math.PI*u)*q.jump;
+   }
+  }else q.h=0;
+  let ox=0,oy=0;
+  if(q.fate==='lost'){ox=Math.sin(s*.7+q.ph)*2.5;oy=Math.cos(s*.9+q.ph)*1.6;}
+  else if(q.t>=1&&q.fate!=='sunk'){ox=Math.sin(s*1.1+q.ph)*.7;oy=Math.cos(s*.8+q.ph)*.5;}
+  q.sx=q.x+ox;q.sy=q.y+oy-q.h;
+  if(q.t<1)busy=true;
+  if(q.fate==='sunk'){q.sk+=dt;if(q.sk<4)busy=true;}
+ });
+ bubs.forEach(b=>{if(!b.q)return;busy=true;b.life-=dt;if(b.life<=0)b.q=null;});
+ return busy;
+}
+
+const tip=$('tip');let tipKey='',hov=null;
+function showTip(key,html,x,y){
+ if(key!==tipKey){tip.innerHTML=html;tipKey=key;}
+ tip.hidden=false;
+ const w=tip.offsetWidth,h=tip.offsetHeight;
+ let l=x+14,t=y+14;
+ if(l+w>innerWidth-8)l=x-w-14;
+ if(t+h>innerHeight-8)t=y-h-14;
+ tip.style.left=Math.max(8,l)+'px';tip.style.top=Math.max(8,t)+'px';
+}
+function hideTip(){tip.hidden=true;tipKey='';}
+const zst=(c,z)=>c>=BANDS[z][1]-.003?'gone':c>BANDS[z][0]+.003?'wet':'';
+const ZTXT={gone:'<span class="s">잠김</span>',wet:'<span class="w">잠기는 중</span>','':'<span class="a">남음</span>'};
+const KIND={isl:'외딴섬',ring:'대륙 중심',sect:'대륙'};
+function regTip(g){
+ const c=TC[g.idx],n={home:0,adapt:0,move:0,lost:0,sunk:0};
+ people.forEach(q=>{if(q.home===g.idx)n[q.fate]++;});
+ return '<b>'+esc(g.name)+'</b> <i>'+KIND[g.kind]+'</i><div class="tm">남은 땅 '+Math.round((1-c)*100)+'% · 바깥 → 안쪽</div><ul>'+g.zones.map((z,k)=>'<li>'+esc(z)+' — '+ZTXT[zst(c,k)]+'</li>').join('')+'</ul>'+
+  '<div class="tm">이 땅 사람 '+(n.home+n.adapt+n.move+n.lost+n.sunk)+'명: 버팀 '+(n.home+n.adapt)+' · 이주 '+n.move+' · 낙오 '+n.lost+' · 수장 '+n.sunk+'</div>'+
+  (aiOn(TC,g.idx)?'<div class="tm">잠긴 땅에서 AI '+aiOn(TC,g.idx)+'대가 일하는 중</div>':'')+
+  (g.ev.length?'<ul>'+g.ev.map(e=>'<li><span class="d">'+e.date+'</span> '+esc(e.title)+' <i>'+esc(e.source)+'</i></li>').join('')+'</ul>':'<div class="tm">아직 AI가 닿지 않은 땅입니다.</div>');
+}
+regs.forEach(g=>{
+ g.hit.addEventListener('mousemove',e=>{hov=g;showTip('p'+g.id+TC[g.idx],regTip(g),e.clientX,e.clientY);});
+ g.hit.addEventListener('mouseleave',()=>{hov=null;hideTip();});
+ g.hit.addEventListener('click',()=>selectReg(g));
+});
+
+const slider=$('t');slider.max=END;
+const dotsEl=$('dots'),stack={};
+events.forEach((e,k)=>{
+ const n=stack[e.i]=(stack[e.i]||0)+1;
+ const b=document.createElement('button');
+ b.type='button';b.className='ev';
+ b.style.left=(e.i/END*100)+'%';b.style.bottom=(4+(n-1)*10)+'px';
+ b.setAttribute('aria-label',e.date+' '+e.title);
+ const html='<span class="d">'+e.date+'</span> · '+esc(pname(e.peak))+'<br><b>'+esc(e.title)+'</b><div class="tm">'+esc(e.source)+'</div>';
+ b.addEventListener('mousemove',ev=>showTip('e'+k,html,ev.clientX,ev.clientY));
+ b.addEventListener('mouseleave',hideTip);
+ b.addEventListener('focus',()=>{const r=b.getBoundingClientRect();showTip('e'+k,html,r.left,r.bottom);});
+ b.addEventListener('blur',hideTip);
+ b.addEventListener('click',()=>selectEvent(e));
+ dotsEl.appendChild(b);e.btn=b;
+});
+const ticks=$('ticks');
+for(let y=2010;(y*12-START)<=END;y+=2){const s=document.createElement('span');s.textContent=y;s.style.left=((y*12-START)/END*100)+'%';ticks.appendChild(s);}
+
+let month=-1,playing=false,playPos=0,hold=0,laid=false,hlReg=null,selEv=null;
+const pctEl=$('pct'),metaEl=$('meta'),dateEl=$('date'),info=$('info'),playBtn=$('play'),cap=$('cap');
+let capKey='';
+const zName=e=>{const g=byId[e.peak];return g?g.zones[Math.round(e.cov*NZ)-1]:'';};
+const story=e=>{
+ const s=typeof STORIES!=='undefined'&&STORIES[e.date+' '+e.peak];if(s)return s;
+ const g=byId[e.peak];if(!g)return '';
+ return g.name+' 땅의 「'+zName(e)+'」 구역까지 물이 닿았습니다. 「'+jo(g.zones[NZ-1],'」은','」는')+' 아직 사람의 자리입니다.';
+};
+function caption(){
+ let key,html;
+ if(month>=END&&!playing){
+  const c=counts(),dry=regs.filter(g=>TC[g.idx]===0);
+  key='end'+c.home+'.'+c.adapt+'.'+c.move+'.'+c.lost+'.'+c.sunk;
+  html='<div class="cd">'+kfmt(END)+' · 지금</div><div class="ct">'+people.length+'명 가운데 '+(c.home+c.adapt)+'명은 자기 땅에서 버티고, '+c.move+'명은 다른 땅으로 옮겼습니다. '+c.lost+'명은 물 위를 떠돌고, '+c.sunk+'명은 시대의 흐름을 따라가지 못하고 가라앉았습니다.</div><div class="cs">잠긴 땅에서는 AI '+aiOn(TC)+'대가 쉬지 않고 일합니다. '+
+   (dry.length?'아직 물이 닿지 않은 땅: '+dry.map(g=>esc(g.name)).join(' · ')+'. ':'')+(TC.every(v=>v<.99)?'어느 땅이든 가장 안쪽은 아직 사람의 자리입니다.':'')+'</div>';
+ }else{
+  const done=events.filter(e=>e.i<=month);
+  if(!done.length){key='intro';html='<div class="cd">2010년</div><div class="ct">사람들은 하나의 대륙과 '+islands.length+'개의 섬에 흩어져 살고 있었습니다.</div><div class="cs">AI의 바다는 아직 해안선 밖에 있었습니다.</div>';}
+  else{
+   const li=done[done.length-1].i,grp=done.filter(e=>e.i===li);key='e'+li;
+   const own=e=>typeof STORIES!=='undefined'&&STORIES[e.date+' '+e.peak]?0:1;grp.sort((a,b)=>own(a)-own(b));
+   html='<div class="cd">'+kfmt(li)+(grp.length>1?' · 사건 '+grp.length+'건':'')+'</div><div class="ct">'+grp.map(e=>esc(story(e))).join(' ')+'</div><div class="cs">'+grp.map(e=>esc(e.title)+' ('+esc(e.source)+')').join(' · ')+'</div>';
+  }
+ }
+ if(key!==capKey){capKey=key;cap.innerHTML=html;cap.classList.remove('show');void cap.offsetWidth;cap.classList.add('show');}
+}
+function setMonth(v){
+ if(v===month)return;
+ month=v;slider.value=v;
+ slider.style.setProperty('--p',(v/END*100)+'%');
+ dateEl.textContent=fmt(v);
+ const nc=regs.map(()=>0);
+ events.forEach(e=>{const on=e.i<=v,g=byId[e.peak];e.btn.classList.toggle('on',on);if(on&&g&&e.cov>nc[g.idx])nc[g.idx]=e.cov;});
+ let ch=!laid;
+ nc.forEach((c,i)=>{if(c!==TC[i]){TC[i]=c;ch=true;}});
+ if(ch){laid=true;plan();}
+ caption();
+}
+let lastPct=-1,lastMeta='';
+function updateLevel(){
+ let rem=0;regs.forEach(g=>{rem+=g.h*(1-DC[g.idx]);});
+ const p=rem/TOTAL*100,pct=p.toFixed(1);
+ if(pct!==lastPct){lastPct=pct;pctEl.textContent=pct;}
+ const meta=kfmt(month)+' 기준 · AI가 덮은 땅 '+(100-p).toFixed(1)+'% · 사람 '+people.length+'명';
+ if(meta!==lastMeta){lastMeta=meta;metaEl.textContent=meta;}
+}
+function setPlay(){playBtn.textContent=playing?'❚❚':'▶';playBtn.setAttribute('aria-label',playing?'일시정지':'재생');caption();}
+playBtn.addEventListener('click',()=>{
+ if(playing)playing=false;
+ else{if(month>=END){setMonth(0);regs.forEach(g=>{DC[g.idx]=TC[g.idx];});}playPos=month;hold=0;playing=true;}
+ setPlay();
+});
+slider.addEventListener('input',()=>{playing=false;setPlay();setMonth(+slider.value);});
+const spdEl=$('spd');let speed=+spdEl.value||1;
+spdEl.addEventListener('change',()=>{speed=+spdEl.value||1;});
+
+const HINT='<span class="hint">사건 점에 마우스를 올리면 요약이, 누르면 해당 땅과 기사 링크가 나타납니다. 땅에 마우스를 올리면 영역별 상태와 사람들의 운명을 볼 수 있습니다.</span>';
+const X='<button class="x" type="button" aria-label="선택 해제">×</button>';
+function highlight(g){if(hlReg){hlReg.hit.classList.remove('on');hlReg.nm.classList.remove('hl');}hlReg=g;if(g){g.hit.classList.add('on');g.nm.classList.add('hl');}}
+function clearSel(){if(selEv)selEv.btn.classList.remove('sel');selEv=null;highlight(null);info.innerHTML=HINT;}
+function selectEvent(e){
+ if(selEv===e){clearSel();return;}
+ if(selEv)selEv.btn.classList.remove('sel');
+ selEv=e;e.btn.classList.add('sel');
+ highlight(byId[e.peak]||null);
+ info.innerHTML='<span class="d">'+e.date+'</span><span class="tag">'+esc(pname(e.peak))+' · 「'+esc(zName(e))+'」까지 잠김</span><b>'+esc(e.title)+'</b><span class="src">'+esc(e.source)+'</span>'+
+  (e.url?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener">기사 보기 ↗</a>':'')+X;
+}
+function selectReg(g){
+ if(hlReg===g&&!selEv){clearSel();return;}
+ if(selEv){selEv.btn.classList.remove('sel');selEv=null;}
+ highlight(g);
+ const c=TC[g.idx];
+ info.innerHTML='<b>'+esc(g.name)+'</b><span class="tag">'+KIND[g.kind]+' · 남은 땅 '+Math.round((1-c)*100)+'%</span><span class="src">'+g.zones.map((z,k)=>esc(z)+' '+ZTXT[zst(c,k)]).join(' · ')+'</span>'+X+
+  (g.ev.length?'<ul>'+g.ev.map(e=>'<li><span class="d">'+e.date+'</span> '+(e.url?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+esc(e.title)+' ↗</a>':esc(e.title))+' <span class="src">'+esc(e.source)+'</span></li>').join('')+'</ul>'
+  :'<span class="hint">기록된 사건 없음 — 아직 AI가 닿지 않은 땅입니다.</span>');
+}
+info.addEventListener('click',e=>{if(e.target.closest('.x'))clearSel();});
+
+let last=performance.now();
+function frame(t){
+ const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
+ const s=t/1000;
+ if(playing){
+  if(hold>0)hold-=dt*speed;
+  else{
+   playPos+=dt*speed*END/8;
+   const v=Math.min(END,Math.floor(playPos));
+   if(v!==month){const n=events.filter(e=>e.i>month&&e.i<=v).length;setMonth(v);if(n){hold=.8+.35*(n-1);playPos=v;}}
+   if(v>=END){playing=false;setPlay();}
+  }
+ }
+ regs.forEach(g=>{
+  const i=g.idx;
+  DC[i]+=(TC[i]-DC[i])*Math.min(1,dt*1.8);
+  if(Math.abs(TC[i]-DC[i])<.0005)DC[i]=TC[i];
+  const f=Math.round(DC[i]*g.n);
+  if(f!==g.lastF){g.lastF=f;g.wat.setAttribute('d',g.ws.slice(0,f).join(''));}
+  const all=g===hov||g===hlReg,lk=f+(all?'a':'');
+  if(lk!==g.lk){g.lk=lk;const fr=Math.min(NZ-1,Math.floor(DC[i]*NZ+.003));
+   g.zl.forEach((tx,z)=>{const cls='zl '+zst(DC[i],z)+(all||(z===fr&&DC[i]>.003)?'':' hid');if(cls!==tx.cls){tx.cls=cls;tx.setAttribute('class',cls);}});}
+ });
+ updateLevel();
+ animate(dt,s);
+ tS=s;
+ if(ready&&onScreen){chatT-=dt;if(chatT<=0){chatT=.35+Math.random()*.8;chatter();}draw(s);}
+ requestAnimationFrame(frame);
+}
+let onScreen=true,chatT=1.5;
+if(window.IntersectionObserver)new IntersectionObserver(es=>{onScreen=es[es.length-1].isIntersecting;}).observe(cv);
+if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else addEventListener('resize',fit);
+
+setMonth(END);
+regs.forEach(g=>{DC[g.idx]=TC[g.idx];});
+people.forEach(q=>{q.x=q.tx;q.y=q.ty;q.t=1;q.sk=q.fate==='sunk'?10:0;});
+updateLevel();clearSel();
+ready=true;
+tS=performance.now()/1000;fit();animate(0,tS);draw(tS);
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
