@@ -1082,7 +1082,7 @@ card.addEventListener('click',ev=>{
  else if(a==='mvto'){if(GM.dec&&GM.pick)mvDone(regs[+b.dataset.g]);}
  else if(a==='go'){if(GM.dec)endDec();}
  else if(a==='back'){GM.pick=null;highlight(cardG);renderCard();}
- else if(a==='hold'){say(GM.dec.p,'edge','버텨 보자');endDec();}
+ else if(a==='hold'){if(GM.dec){if(!GM.dec.calm)say(GM.dec.p,'edge','버텨 보자');endDec();}}
  else if(a==='mv'){const q=ME.p[+b.dataset.p];if(q&&moveTo(q,cardG))renderCard();}
  else if(a==='job'){jobSel.value=b.dataset.j;onPick();}
  if(cardG)placeCard(GM.ax,GM.ay);
