@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 수위와 인류의 남은 영역</title>
-<meta name="claude:search" content="AI 발전을 차오르는 바다로, 26개 인간 역량을 대륙과 섬으로 그린 인터랙티브 지도입니다. 2010년부터 지금까지 재생하면 실제 AI 사건에 따라 땅이 바깥부터 잠기고, 사람들은 버티거나 이주하거나 낙오하며, 잠긴 땅에서는 AI 로봇이 일합니다. 155개 직업 중 내 직업과 경력을 고르면 내 일이 여러 땅에 조각으로 나타나 AI가 덮은 비율을 보여 주는 시뮬레이션형 인포그래픽입니다.">
-<meta name="version" content="2.0">
+<meta name="claude:search" content="AI 발전을 차오르는 바다로, 26개 인간 역량을 대륙과 섬으로 그린 인터랙티브 지도입니다. 2010년부터 지금까지 재생하면 실제 AI 사건에 따라 땅이 바깥부터 잠기고, 사람들은 버티거나 이주하거나 낙오하며, 잠긴 땅에서는 AI 로봇이 일합니다. 154장의 직업 카드 중 하나를 뽑아 신입으로 시작하면 내 일이 여러 땅에 조각으로 나타나 AI가 덮은 비율을 보여 주는 시뮬레이션형 인포그래픽입니다.">
+<meta name="version" content="2.1">
 <style>
 :root{--fg:#e8eef7;--mut:#7d8aa3;--acc:#ffd166;--blue:#7cc4ff;--org:#ff8a3d}
 *{box-sizing:border-box}
@@ -151,8 +151,6 @@ h1{margin:0;font-size:clamp(22px,3.2vw,34px);font-weight:700}
 .dk em{margin-top:auto;font-style:normal;font-size:11px;color:#8fd0ff;font-weight:700}
 .dk .rare{border-color:#ffd166;background:linear-gradient(160deg,#5a4512,#1d2440);box-shadow:0 0 14px rgba(255,209,102,.3)}
 .card .cb .hd{padding:5px 10px;font-weight:600}
-.card .wv.calm b{color:#8fd0ff}
-.card .wv.calm .stk big{color:#8fd0ff;font-size:21px}
 .mvl{max-height:236px;overflow:auto;margin:6px 0 8px!important;padding-right:2px!important}
 .mvl li+li{margin-top:4px}
 .mvl button{display:grid;grid-template-columns:1fr auto;gap:1px 8px;width:100%;padding:6px 9px;border:1px solid #3a4a6e;border-radius:8px;background:#16203a;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
@@ -197,8 +195,51 @@ h1{margin:0;font-size:clamp(22px,3.2vw,34px);font-weight:700}
 .fin .watg{opacity:0;transition:opacity 2.8s ease-in}
 .fin #land path.sk,.fin #map path.sk{opacity:0;transition:opacity 3.2s ease-in}
 .fin .zl.gone,.fin .zl.wet{opacity:0;transition:opacity 1.6s}
-@media (max-width:640px){.card.fork{left:8px;top:auto;transform:none;width:auto}.dk button{min-height:138px}}
-@media (prefers-reduced-motion:reduce){.dk button,.rs .i,.card .wv .ic{animation:none}}
+.jbtn{height:34px;max-width:100%;padding:0 14px;overflow:hidden;border:1px solid #8a6f2a;border-radius:17px;background:linear-gradient(160deg,#3a2f12,#1d2440);color:#ffd166;font:inherit;font-size:14px;font-weight:800;white-space:nowrap;text-overflow:ellipsis;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.jbtn:hover,.jbtn:focus-visible{transform:translateY(-2px);box-shadow:0 4px 14px rgba(255,209,102,.3);outline:none}
+.jbtn small{margin-left:7px;color:#b9c4d8;font-size:12px;font-weight:600}
+.card.jd{left:50%;top:10px;z-index:8;width:580px;max-width:calc(100% - 16px);transform:translateX(-50%);border-color:#8a6f2a;background:rgba(14,14,34,.97)}
+.jdk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0;perspective:800px}
+.jc{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:196px;padding:10px 6px 8px;border:2px solid #4a7fb0;border-radius:12px;background:linear-gradient(165deg,#22304f,#141b31);color:var(--fg);font:inherit;text-align:center;cursor:pointer;transition:transform .18s,box-shadow .18s,opacity .3s;animation:deal .55s ease-out backwards}
+.jc:nth-child(2){animation-delay:.14s}.jc:nth-child(3){animation-delay:.28s}
+.jc:hover,.jc:focus-visible{transform:translateY(-6px) rotate(-1deg);box-shadow:0 10px 22px rgba(0,0,0,.45);outline:none}
+.jc .i{font-size:34px;line-height:1.15}
+.jc .gr{font-size:10.5px;color:var(--mut)}
+.jc b{font-size:15px;line-height:1.25}
+.jc .lw{font-size:11px;color:#c3cde0;line-height:1.35}
+.jc .rk{margin-top:auto;padding:1px 9px;border-radius:9px;background:rgba(143,208,255,.18);color:#8fd0ff;font-size:11.5px;font-weight:800}
+.jc em{font-style:normal;font-size:10.5px;color:var(--mut)}
+.jc.t1{border-color:#4f9a6c;background:linear-gradient(165deg,#1e3a2c,#141b31)}.jc.t1 .rk{background:rgba(127,216,168,.2);color:#7fd8a8}
+.jc.t2{border-color:#c98a3a;background:linear-gradient(165deg,#43301a,#161a31)}.jc.t2 .rk{background:rgba(255,178,122,.2);color:#ffb27a}
+.jc.t3{border-color:#c4504a;background:linear-gradient(165deg,#4a1f24,#161a31)}.jc.t3 .rk{background:rgba(255,120,110,.2);color:#ff9b8a}
+.jdk.go .jc{opacity:.2;transform:scale(.94)}
+.jdk.go .jc.pk{opacity:1;transform:translateY(-10px) scale(1.07);box-shadow:0 0 0 3px rgba(255,209,102,.55),0 12px 26px rgba(255,209,102,.3)}
+.jdk .nf{grid-column:1/-1;padding:28px 0;text-align:center;color:var(--mut)}
+.jdb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.jdb input{flex:1 1 150px;min-width:0;height:32px;padding:0 10px;border:1px solid #3a4a6e;border-radius:8px;background:#16203a;color:var(--fg);font:inherit}
+.jdb input:focus-visible{outline:2px solid #ffd166;outline-offset:1px}
+.jdb button{height:32px;padding:0 12px;border:1px solid #3a4a6e;border-radius:8px;background:#1b2643;color:var(--fg);font:inherit;cursor:pointer}
+.jdb button:hover:not(:disabled){border-color:#ffd166}
+.jdb button:disabled{opacity:.4;cursor:not-allowed}
+.jdb .re{border-color:#8a6f2a;color:#ffd166;font-weight:700}
+.toast{position:absolute;left:50%;top:12px;z-index:9;max-width:calc(100% - 20px);padding:7px 16px;border:1px solid #8a6f2a;border-radius:20px;background:rgba(24,20,8,.95);color:#ffd166;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translate(-50%,-14px);pointer-events:none;transition:opacity .3s,transform .3s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.wave{border-color:#3d6fa8;background:rgba(10,24,48,.95);color:#8fd0ff;font-size:17px}
+.stage.quake>svg,.stage.quake>canvas{animation:quake .55s ease-out}
+.stage.quake::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(94,180,255,0) 40%,rgba(94,180,255,.4));animation:flash .8s ease-out forwards}
+@keyframes quake{15%{transform:translate(-6px,2px)}30%{transform:translate(6px,-2px)}45%{transform:translate(-4px,1px)}60%{transform:translate(3px,0)}80%{transform:translate(-1px,0)}}
+@keyframes flash{to{opacity:0}}
+.mpt .cb2{margin-left:2px;padding:0 7px;border-radius:9px;background:rgba(255,120,60,.22);color:#ffb27a;font-size:12px}
+.rs .stk2{display:inline-block;margin-top:4px;padding:1px 10px;border-radius:10px;background:rgba(255,120,60,.2);color:#ffb27a;font-size:12.5px;font-weight:800;animation:pop .55s .2s ease-out backwards}
+.gradeb{display:flex;align-items:center;gap:12px;margin:4px 0 6px;padding:8px 12px;border:1px solid #8a6f2a;border-radius:10px;background:rgba(255,209,102,.08)}
+.gradeb .gl{font-size:38px;font-weight:900;line-height:1;color:#ffd166;text-shadow:0 0 14px rgba(255,209,102,.55);animation:pop .7s ease-out}
+.gradeb b{display:block;font-size:14px}
+.gradeb span{font-size:12px;color:#b9c4d8}
+.bdg{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.bdg i{padding:1px 8px;border-radius:9px;background:rgba(255,209,102,.16);color:#ffd166;font-size:11.5px;font-style:normal}
+.bdg i.off{background:rgba(255,255,255,.04);color:#56617a}
+@media (max-width:640px){.card.fork,.card.jd{left:8px;top:auto;transform:none;width:auto}.dk button{min-height:138px}.jc{min-height:172px;padding:8px 3px}.jc b{font-size:13px}.jc .i{font-size:28px}.toast{top:6px;font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.dk button,.rs .i,.card .wv .ic,.jc,.gradeb .gl,.rs .stk2,.stage.quake>svg,.stage.quake>canvas,.stage.quake::after{animation:none}}
 .card .cq{margin-top:8px;font-size:12px}
 .card .cq summary{cursor:pointer;color:var(--blue)}
 .card .cq p{margin:4px 0;color:#c3cde0}
@@ -244,9 +285,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
  </header>
  <div id="cap" class="cap"></div>
  <div class="me">
-  <label for="job">★ 내 일</label>
-  <select id="job"><option value="">직업 고르기</option></select>
-  <select id="lvl" aria-label="경력"><option value="0">신입 · 바깥 1·2구역 일</option><option value="1" selected>경력 · 가운데 3·4구역 일</option><option value="2">전문가 · 안쪽 4·5구역 일</option></select>
+  <label for="jbtn">★ 내 일</label>
+  <select id="job" hidden><option value="">직업 고르기</option></select>
+  <button type="button" id="jbtn" class="jbtn">🃏 직업 카드 뽑기</button>
   <div class="mpt" id="mpt" title="처음 1점, 3년마다 1점씩 쌓입니다. 물결이 다가올 때나 땅 카드에서 더 깊이 배우거나 다른 땅으로 옮길 때 씁니다." hidden></div>
   <div class="mer" id="mer"></div>
   <div class="mtags" id="mtags"></div>
@@ -260,6 +301,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
   <div id="card" class="card" role="dialog" aria-live="polite" hidden></div>
   <div id="fork" class="card fork" role="dialog" aria-label="가상 미래로 이어 갈까요" hidden></div>
   <div id="vals" class="card vals" role="dialog" aria-label="남은 인류의 가치" hidden></div>
+  <div id="jd" class="card jd" role="dialog" aria-label="직업 카드 뽑기" hidden></div>
+  <div id="toast" class="toast" aria-live="polite"></div>
  </div>
  <div class="stats">
   <span><i class="k"></i>자기 땅에서 버팀 <b id="sA">0</b></span>
@@ -277,7 +320,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
   <div id="date" class="date"></div>
  </div>
  <div id="info" class="info"></div>
- <p class="note">땅 넓이는 높이(인간 고유도)에 비례 · 땅마다 5구역(각 20%) · 사건마다 AI가 바깥부터 몇 번째 구역의 일까지 해냈는지 기록하고, 그 시점까지 가장 깊이 닿은 구역까지 잠김 · 가장 안쪽 구역은 어느 땅도 잠기지 않음 · 처음 거주자는 쉬운 일의 땅에 많고, 어려운 일의 땅일수록 적음 ·지도에는 물가에 맞닿은 구역 이름만 보이고, 땅에 마우스를 올리면 다섯 구역이 모두 보임 ·남은 인류 영역 = 높이로 가중한 남은 면적 · ★ 내 일: 한 직업은 여러 땅에 걸쳐 일함(금색 구역), '나'는 비중이 가장 큰 땅에 섬 · 신입은 주로 바깥 1·2구역, 경력은 3·4구역, 전문가는 4·5구역의 일을 한다고 가정 · 직업별 땅 비중과 경력별 구역은 제작자 추정치 · ★ 나를 지켜라: 배움 포인트는 처음 1점, 3년마다 1점 · 같은 땅에서 한 구역 더 깊이 배우기는 1점부터 한 번 할 때마다 2점씩 비싸짐(1·3·5점…) · 다른 땅으로 옮기기는 높은 땅일수록 비쌈(2~6점)이고 한 번에 지금 땅보다 높이 25 넘게 높은 땅으로는 못 감 · 반년마다(1월·7월) 멈추고 덱(파고들기·대학원·AI 도구 익히기 70%·벼락치기 30%(물결 앞에서만)·멘토 한 판에 한 번·이직·부업 3년에 한 번)에서 카드 3장을 무작위로 뽑아 하나를 고름, 그 반년에 내 일이 잠기면 물결(12초), 아니면 잔잔한 반년(8초)이고 시간이 지나면 버티기 · 이직은 갈 수 있는 땅 목록에서 고름 · 도중에 직업·경력을 바꾸면 2010년부터 새로 시작 · 점수는 방어율(그대로 뒀을 때 잠길 몫 중 지킨 비율), 2010년부터 끝까지 둔 판만 최고 기록으로 이 브라우저에 저장 · 내 일이 50% 넘게 잠기면 '나'도 낙오(50% 아래로 되돌리면 복귀), 80% 넘게 잠기면 가라앉아 그 판이 끝남 · 2026년 끝에서 가상 미래로 이어 갈지 묻고, 끝내면 잠긴 땅을 가라앉히고 남은 땅과 남은 가치(잠기지 않은 구역) 목록을 보여 줌 · 2027~2035년 가상 미래: 실제 뉴스가 아닌 시나리오로, 땅마다 높이에 비례한 간격(지금 추세 기준 높이 50인 땅은 약 1.7년, 높이 97인 땅은 약 2.8년마다)으로 한 구역씩 더 잠기며 가장 안쪽 구역은 끝까지 남음 · v2.0</p>
+ <p class="note">땅 넓이는 높이(인간 고유도)에 비례 · 땅마다 5구역(각 20%) · 사건마다 AI가 바깥부터 몇 번째 구역의 일까지 해냈는지 기록하고, 그 시점까지 가장 깊이 닿은 구역까지 잠김 · 가장 안쪽 구역은 어느 땅도 잠기지 않음 · 처음 거주자는 쉬운 일의 땅에 많고, 어려운 일의 땅일수록 적음 ·지도에는 물가에 맞닿은 구역 이름만 보이고, 땅에 마우스를 올리면 다섯 구역이 모두 보임 ·남은 인류 영역 = 높이로 가중한 남은 면적 · ★ 내 일: 한 직업은 여러 땅에 걸쳐 일함(금색 구역), '나'는 지금 돌보는 땅(처음엔 비중이 가장 큰 땅)에서 내 일 중 가장 안쪽 구역에 서고, 배우면 안쪽으로 걸어감 · 누구나 신입(주로 바깥 1·2구역 일)으로 시작하고, 한 구역 안쪽으로 배울 때마다 직급이 오름(신입→경력→베테랑→전문가→장인) · 직업별 땅 비중과 신입의 구역 비중은 제작자 추정치 · ★ 나를 지켜라: 배움 포인트는 처음 1점, 3년마다 1점 · 같은 땅에서 한 구역 더 깊이 배우기는 1점부터 한 번 할 때마다 1점씩 비싸짐(1·2·3점…) · 다른 땅으로 옮기기는 높은 땅일수록 비쌈(2~6점)이고 한 번에 지금 땅보다 높이 25 넘게 높은 땅으로는 못 감 · 내 일을 1% 넘게 잠기게 할 물결이 오면 멈추고(한 번 멈추면 그 달부터 반년 치 물결을 함께 막음) 덱(파고들기·대학원·AI 도구 익히기 70%·벼락치기 30%·멘토 한 판에 한 번·이직·부업 3년에 한 번)에서 카드 3장을 무작위로 뽑아 하나를 고름, 12초가 지나면 버티기 · 이직은 갈 수 있는 땅 목록에서 고름 · 직업은 서로 다른 분야의 카드 3장(다시 뽑기 3번, 이름으로 찾기)에서 고르고, 바꾸면 2010년부터 새로 시작 · 연속 방어, 업적 8가지, 등급(방어율 90·70·45·20% 이상이면 S·A·B·C, 그 아래나 가라앉으면 D) · 점수는 방어율(그대로 뒀을 때 잠길 몫 중 지킨 비율), 2010년부터 끝까지 둔 판만 최고 기록으로 이 브라우저에 저장 · 내 일이 50% 넘게 잠기면 '나'도 낙오(50% 아래로 되돌리면 복귀), 80% 넘게 잠기면 가라앉아 그 판이 끝남 · 2026년 끝에서 가상 미래로 이어 갈지 묻고, 끝내면 잠긴 땅을 가라앉히고 남은 땅과 남은 가치(잠기지 않은 구역) 목록을 보여 줌 · 2027~2035년 가상 미래: 실제 뉴스가 아닌 시나리오로, 땅마다 높이에 비례한 간격(지금 추세 기준 높이 50인 땅은 약 1.7년, 높이 97인 땅은 약 2.8년마다)으로 한 구역씩 더 잠기며 가장 안쪽 구역은 끝까지 남음 · v2.1</p>
 </div>
 <div id="tip" class="tip" hidden></div>
 <script src="data.js?v=1.4"></script>
@@ -495,7 +538,7 @@ regs.forEach(g=>{if(!g.n)return;const np=Math.max(3,Math.round(g.n*pw(g.h)/DENS)
 }});
 // 잠긴 땅에 들어와 일하는 AI: 물이 그 칸에 닿으면 나타난다
 let ME=null; // 내 일: 직업을 이루는 땅 조각들
-const GM={spent:0,nd:0,nm:0,seen:new Set(),dec:null,pick:null,lp:-1,cd:0,msg:'',av:null,p0:null,resume:false,rec:false,prev:null};
+const GM={spent:0,nd:0,nm:0,nx:0,dec:null,pick:null,lp:-1,lk:'',cd:0,msg:'',fp:null,me:null,cb:0,bd:new Set(),resume:false,rec:false,prev:null};
 const AIDENS=12,bots=[];
 regs.forEach(g=>{if(!g.n)return;const m=Math.max(1,Math.round(.8*g.n/AIDENS));for(let k=0;k<m;k++){const ci=Math.min(g.n-1,Math.floor((k+rand())/m*.8*g.n)),p=cxy(g.order[ci]);bots.push({g:g.idx,k:ci,x:p[0]+(rand()-.5)*3,y:p[1]+(rand()-.5)*3,ph:rand()*TAU,a:0,sx:p[0],sy:p[1]});}});
 bots.sort((a,b)=>a.y-b.y);
@@ -536,7 +579,7 @@ function fit(){
  cv.width=w;cv.height=h;K=w/W;
  SPR.n=COLORS.map(c=>spr(c,'#0b1020',.8,0));SPR.m=COLORS.map(c=>spr(c,'#ffffff',1.1,0));
  SPR.l=spr('#8d97a6','#0b1020',.8,1);SPR.s=spr('#4a5a72','#0b1020',.8,2);SPR.ai=[botSpr(0),botSpr(1)];
- SPR.me=spr('#ffd166','#ffffff',1.3,0);SPR.meL=spr('#ffd166','#ffffff',1.3,1);
+ const k0=K;K*=2;SPR.me=spr('#ffd166','#ffffff',1.1,0);SPR.meL=spr('#ffd166','#ffffff',1.1,1);K=k0; // '나'는 두 배 크기로 그리므로 두 배 해상도
  if(ready)draw(tS);
 }
 const rrect=(c,x,y,w,h,r)=>{c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();};
@@ -582,28 +625,49 @@ function draw(s){
  }
  ctx.globalAlpha=1;
 }
-function drawMe(s){ // '나'는 비중이 가장 큰 땅에 한 명만 선다 · 내 일 50%↑ 잠기면 낙오(물 위), 80%↑ 잠기면 가라앉음
- ctx.font='800 12px system-ui,"Malgun Gothic",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
- const p=ME.p[0],g=p.g;if(!g.n)return;
- const st=GM.st||'ok',c=DC[g.idx],fl=st!=='ok'||c>=p.hi-.005;
- const u=st!=='ok'?Math.max(0,Math.min(c,p.hi)-.06):Math.min(p.hi-.01,fl?p.hi-.03:Math.max(p.mid,c+.03)),i0=Math.max(0,Math.min(g.n-1,Math.floor(u*g.n)));
- if(i0!==p.ci){
-  p.ci=i0;let b=g.order[i0],bd=1e12;const ww=Math.max(6,Math.round(g.n*.03));
+// '나' 효과(burst): 배움·이직·승진 때 '나'를 따라 떠오르는 글자, 터지는 고리와 불꽃
+const FX=[],RANK=['신입','경력','베테랑','전문가','장인'];
+const rankOf=()=>ME&&ME.p.length?Math.min(4,Math.max(...ME.p.map(p=>p.sh))):0;
+function burst(k,txt,col,big){if(RM&&k!=='text')return;FX.push({k,txt,col:col||'#ffd166',big,t0:tS,row:k==='text'?FX.filter(f=>f.k==='text').length:0});}
+const meP=()=>ME.p.includes(GM.fp)?GM.fp:ME.p[0];
+function drawMe(s){ // '나'는 지금 돌보는 땅(처음엔 비중이 가장 큰 땅)에 한 명 · 내 일 중 가장 안쪽 구역에 서서, 더 깊이 배우면 안쪽으로 걸어간다
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+ const p=meP(),g=p.g;if(!g.n)return;
+ const A=GM.me||(GM.me={x:-1,y:-1,tx:0,ty:0,key:''}),st=GM.st||'ok',c=DC[g.idx],fl=st!=='ok'||c>=p.hi-.005;
+ const u=st!=='ok'?Math.max(0,Math.min(c,p.hi)-.06):Math.min(p.hi-.01,fl?p.hi-.03:Math.max(p.hi-.1,c+.04)),i0=Math.max(0,Math.min(g.n-1,Math.floor(u*g.n))),key=g.idx+':'+i0;
+ if(key!==A.key){
+  A.key=key;let b=g.order[i0],bd=1e12;const ww=Math.max(6,Math.round(g.n*.03));
   for(let j=i0;j<Math.min(g.n,i0+ww);j++){const q=cxy(g.order[j]),d=(q[0]-g.am[0])**2+(q[1]-g.am[1])**2;if(d<bd){bd=d;b=g.order[j];}}
-  const q=cxy(b);p.tx=q[0];p.ty=q[1];if(p.x<0){p.x=p.tx;p.y=p.ty;}
+  const q=cxy(b);A.tx=q[0];A.ty=q[1];if(A.x<0){A.x=A.tx;A.y=A.ty;}
+  else if(!RM&&(A.tx-A.x)**2+(A.ty-A.y)**2>16)FX.push({k:'trail',x0:A.x,y0:A.y,t0:s,col:'#ffd166',row:0}); // 걸어간 길을 금색 점선으로
  }
- p.x+=(p.tx-p.x)*.06;p.y+=(p.ty-p.y)*.06;GM.av=[p.x,p.y];
- let x=p.x,y=p.y,al=1,col='#ffd166',t='★ 나',k=0;
+ const dx=A.tx-A.x,dy=A.ty-A.y,walk=dx*dx+dy*dy>4;
+ A.x+=dx*.035;A.y+=dy*.035;
+ let x=A.x,y=A.y,al=1,col='#ffd166',t='★ 나 · '+RANK[rankOf()],k=0;
  if(st==='lost'){x+=Math.sin(s*.6)*5;y+=Math.sin(s*1.6)*1.5;col='#ffb86b';t='★ 나 · 낙오';}
  else if(st==='sunk'){if(GM.sk==null)GM.sk=s;k=Math.min(1,(s-GM.sk)/3);y+=k*7;al=1-.7*k;col='#aab4c3';t='★ 나 · 가라앉음';}
+ else if(walk&&!RM)y-=Math.abs(Math.sin(s*13))*3;
  else if(fl)y+=Math.sin(s*1.6)*1.2;
- p.sx=x;p.sy=y-4;
- const r=11+2*Math.sin(s*3);
- ctx.globalAlpha=.28*al;ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y-5,r,0,TAU);ctx.fill();
- ctx.globalAlpha=.9*al;ctx.strokeStyle=col;ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(x,y-5,r,0,TAU);ctx.stroke();
- ctx.globalAlpha=al;ctx.drawImage(fl?SPR.meL:SPR.me,x-9,y-17,18,19.5);
- if(st==='sunk'){ctx.strokeStyle='#d9ecff';ctx.lineWidth=1;for(let j=0;j<3;j++){const h=(s*14+j*9)%26;ctx.globalAlpha=.6*(1-h/26);ctx.beginPath();ctx.arc(x-5+j*5,y-12-h,1.6+j*.4,0,TAU);ctx.stroke();}}
- ctx.globalAlpha=Math.max(al,.75);ctx.lineWidth=3;ctx.strokeStyle='#0b1020';ctx.strokeText(t,x,y-24);ctx.fillStyle=col;ctx.fillText(t,x,y-24);
+ p.sx=x;p.sy=y-44;
+ const gr=ctx.createRadialGradient(x,y-8,2,x,y-8,36);gr.addColorStop(0,'rgba(255,209,102,.5)');gr.addColorStop(1,'rgba(255,209,102,0)');
+ ctx.globalAlpha=al;ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y-8,36,0,TAU);ctx.fill();
+ const ph=(s/1.8)%1;ctx.globalAlpha=.75*al*(1-ph);ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(x,y,8+24*ph,3+8*ph,0,0,TAU);ctx.stroke();
+ ctx.globalAlpha=.95*al;ctx.setLineDash([4,3]);ctx.lineDashOffset=-s*10;ctx.lineWidth=1.7;ctx.beginPath();ctx.ellipse(x,y,12,4.3,0,0,TAU);ctx.stroke();ctx.setLineDash([]);
+ ctx.globalAlpha=al;ctx.drawImage(fl?SPR.meL:SPR.me,x-12,y-22,24,26);
+ if(st==='sunk'){ctx.strokeStyle='#d9ecff';ctx.lineWidth=1;for(let j=0;j<3;j++){const h=(s*14+j*9)%26;ctx.globalAlpha=.6*(1-h/26);ctx.beginPath();ctx.arc(x-5+j*5,y-16-h,1.6+j*.4,0,TAU);ctx.stroke();}}
+ const by=y-31-(RM?0:Math.abs(Math.sin(s*3.2))*3.5); // 머리 위에서 통통 튀는 ▼와 이름표
+ ctx.globalAlpha=Math.max(al,.75);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x-5,by);ctx.lineTo(x+5,by);ctx.lineTo(x,by+6);ctx.closePath();ctx.fill();
+ ctx.font='800 12px system-ui,"Malgun Gothic",sans-serif';const tw=ctx.measureText(t).width+16;
+ ctx.fillStyle='rgba(11,16,32,.92)';ctx.beginPath();rrect(ctx,x-tw/2,by-19,tw,17,8.5);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1.4;ctx.stroke();
+ ctx.fillStyle=col;ctx.fillText(t,x,by-10.2);
+ for(let i=FX.length-1;i>=0;i--){
+  const f=FX[i],a=(s-f.t0)/(f.k==='text'?2.4:f.k==='trail'?2:1.1);if(a>=1||a<0){FX.splice(i,1);continue;}
+  ctx.globalAlpha=1-a*a;ctx.strokeStyle=ctx.fillStyle=f.col;
+  if(f.k==='trail'){ctx.lineWidth=2;ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(f.x0,f.y0);ctx.lineTo(x,y);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(f.x0,f.y0,2.5,0,TAU);ctx.fill();}
+  else if(f.k==='ring'){ctx.lineWidth=3*(1-a)+.6;ctx.beginPath();ctx.arc(x,y-8,8+50*a,0,TAU);ctx.stroke();}
+  else if(f.k==='spark'){for(let j=0;j<14;j++){const an=j/14*TAU+f.t0,rd=6+44*a;ctx.beginPath();ctx.arc(x+Math.cos(an)*rd,y-10+Math.sin(an)*rd*.8-12*a,2.4*(1-a)+.6,0,TAU);ctx.fill();}}
+  else{ctx.font='900 '+(f.big?16:13)+'px system-ui,"Malgun Gothic",sans-serif';const ty=by-48-a*24-f.row*19;ctx.lineWidth=4;ctx.strokeStyle='#0b1020';ctx.strokeText(f.txt,x,ty);ctx.fillText(f.txt,x,ty);}
+ }
  ctx.globalAlpha=1;
 }
 function spot(g,u,q){const c=g.order[Math.max(0,Math.min(g.n-1,Math.floor(u*g.n)))],p=cxy(c);return [p[0]+q.jx,p[1]+q.jy];}
@@ -775,18 +839,18 @@ function caption(){
   const fs=FIN?'AI의 바다가 덮은 땅은 모두 가라앉고, 남은 땅만 보입니다. ':'';
   key='end'+c.home+'.'+c.adapt+'.'+c.move+'.'+c.lost+'.'+c.sunk+FUT+FIN+(ME?ME.j.n+ME.l+mp.toFixed(1)+GM.rec+GM.full+st+GM.over:'');
   if(ME){
-   const act=GM.nd+GM.nm,nm=esc(ME.j.n)+'('+LVL[ME.l]+')',rec=!GM.full?' (중간부터 본 판이라 기록하지 않았습니다)':GM.rec&&GM.prev!=null?' <b class="mine">새 최고 기록!</b>':GM.prev!=null?' 최고 기록은 '+GM.prev+'%입니다.':'';
+   const act=GM.nd+GM.nm,gd=grade(),nm=esc(ME.j.n)+'('+RANK[rankOf()]+')',rec=!GM.full?' (중간부터 본 판이라 기록하지 않았습니다)':GM.rec&&GM.prev!=null?' <b class="mine">새 최고 기록!</b>':GM.prev!=null?' 최고 기록은 '+GM.prev+'%입니다.':'';
    const fate=GM.over!=null?'나는 '+kfmt(GM.over)+'에 가라앉았습니다. ':st==='lost'?'나는 끝내 물 위를 떠돌고 있습니다. ':'';
    html='<div class="cd">'+when+' · <span class="mine">★ 나를 지켜라 결과</span></div><div class="ct">'+
     (sv==null?'<span class="mine">'+nm+' — AI가 덮은 내 일 '+mp.toFixed(1)+'%</span> · 이 직업은 '+yr+'년까지 물결이 거의 닿지 않아 지킬 것이 별로 없었습니다. 그대로 두면 많이 잠기는 직업으로 도전해 보세요.'
-    :'<span class="mine">'+nm+' — 방어율 '+sv.toFixed(0)+'%</span> · '+fate+'그대로 뒀다면 내 일 '+bp.toFixed(1)+'%가 잠겼을 텐데, '+(act?'배움 '+GM.nd+'번·이직 '+GM.nm+'번으로 '+mp.toFixed(1)+'%만 잠겼습니다.':'아무 선택도 하지 않아 그대로 잠겼습니다.')+rec)+'</div>'+
+    :'<span class="mine">'+nm+' — '+(gd?gd.g[1]+'등급 '+gd.g[2]+' '+gd.g[3]+' · ':'')+'방어율 '+sv.toFixed(0)+'%</span> · '+fate+'그대로 뒀다면 내 일 '+bp.toFixed(1)+'%가 잠겼을 텐데, '+(act?'배움 '+GM.nd+'번·이직 '+GM.nm+'번으로 '+mp.toFixed(1)+'%만 잠겼습니다.':'아무 선택도 하지 않아 그대로 잠겼습니다.')+rec)+'</div>'+
     '<div class="cs">'+fs+'▶를 누르면 2010년부터 다시 도전합니다.'+more+' · '+people.length+'명 가운데 '+(c.home+c.adapt)+'명 버팀, '+c.move+'명 이주, '+c.lost+'명 낙오, '+c.sunk+'명 수장</div>';
   }else
   html='<div class="cd">'+when+'</div><div class="ct">'+people.length+'명 가운데 '+(c.home+c.adapt)+'명은 자기 땅에서 버티고, '+c.move+'명은 다른 땅으로 옮겼습니다. '+c.lost+'명은 물 위를 떠돌고, '+c.sunk+'명은 가라앉았습니다.</div><div class="cs">'+(fs||'잠긴 땅에서는 AI '+aiOn(TC)+'대가 쉬지 않고 일합니다. ')+
    (dry.length?'아직 물이 닿지 않은 땅: '+dry.map(g=>esc(g.name)).join(' · ')+'. ':'')+(TC.every(v=>v<.99)?'어느 땅이든 가장 안쪽은 아직 사람의 자리입니다.':'')+more+'</div>';
  }else{
   const done=events.filter(e=>e.i<=month);
-  if(!done.length){key='intro'+(ME?1:0)+playing;html='<div class="cd">2010년</div><div class="ct">사람들은 하나의 대륙과 '+islands.length+'개의 섬에 흩어져 살고 있었습니다. AI의 바다는 아직 해안선 밖에 있었습니다.</div><div class="cs">'+(ME?'<span class="mine">★ 나를 지켜라:</span> 반년마다(1월·7월) 멈추고 카드 3장이 나옵니다. 물결이 오는 반년엔 막고, 잔잔한 반년엔 미리 대비하세요. 3년마다 쌓이는 배움 포인트로 카드를 골라 더 깊이 배우거나 다른 땅으로 옮기거나 운에 걸어, 그대로 두면 잠길 내 일을 얼마나 지키는지(방어율) 겨룹니다. 도중에 직업을 바꾸면 처음부터 다시 시작합니다.':playing?'':'<span class="mine">★ 아래에서 내 일을 고르면 2010년부터 물이 차오르기 시작합니다.</span> 그냥 보려면 ▶ 재생을 누르세요.')+'</div>';}
+  if(!done.length){key='intro'+(ME?1:0)+playing;html='<div class="cd">2010년</div><div class="ct">사람들은 하나의 대륙과 '+islands.length+'개의 섬에 흩어져 살고 있었습니다. AI의 바다는 아직 해안선 밖에 있었습니다.</div><div class="cs">'+(ME?'<span class="mine">★ 나를 지켜라:</span> 누구나 신입으로 시작합니다. AI의 물결이 내 일에 닿기 직전마다 멈추고 카드 3장이 나옵니다. 3년마다 쌓이는 배움 포인트로 카드를 골라 안쪽 일로 파고들어 승진하거나(신입→경력→베테랑→전문가→장인) 다른 땅으로 옮기거나 운에 걸어 보세요. 연속 방어와 업적을 모아 S등급에 도전! 도중에 직업을 바꾸면 처음부터 다시 시작합니다.':playing?'':'<span class="mine">★ 🃏 직업 카드를 뽑으면 그 직업의 신입이 되어 2010년부터 물결을 버팁니다.</span> 그냥 보려면 ▶ 재생을 누르세요.')+'</div>';}
   else if(month>REAL_END&&!done.some(e=>e.virt)){key='fut0'+FUT;html='<div class="cd">'+kfmt(month)+' · <span class="vb">가상 미래 · '+FUTN[FUT]+'</span></div><div class="ct">여기부터는 실제가 아닌 가상의 미래입니다. AI의 바다가 '+(FUT===1?'지금보다 느리게':FUT===3?'지금보다 빠르게':'지금 추세대로')+' 계속 차오른다면?</div><div class="cs">2027년 이후의 사건은 모두 가상 시나리오이며 실제 뉴스가 아닙니다. 땅이 낮을수록 빨리, 높을수록 늦게 잠기고, 가장 안쪽 구역은 끝까지 사람의 자리로 남습니다.</div>';}
   else{
    const li=done[done.length-1].i,grp=done.filter(e=>e.i===li);
@@ -821,11 +885,11 @@ function updateLevel(){
  if(meta!==lastMeta){lastMeta=meta;metaEl.textContent=meta;}
  updMe();
 }
-// 내 일 고르기: 직업 = 여러 땅의 조각, 경력에 따라 땅의 어느 구역 일을 하는지가 다르다
-// 경력별로 각 구역(바깥 1 → 안쪽 5)에 쓰는 시간 비중
+// 내 일: 직업 = 여러 땅의 조각 · 누구나 신입(PROF[0], 바깥 1·2구역 일)에서 시작해 배울 때마다 한 구역씩 안쪽 일로 옮긴다
+// 각 구역(바깥 1 → 안쪽 5)에 쓰는 시간 비중
 const PROF=[[.45,.4,.15,0,0],[0,.15,.35,.35,.15],[0,0,.15,.35,.5]],LVL=['신입','경력','전문가'],LVLZ=['바깥 1·2구역','가운데 3·4구역','안쪽 4·5구역'];
 const pcov=(pr,c)=>pr.reduce((s,w,z)=>s+w*Math.max(0,Math.min(1,(c-z/NZ)*NZ)),0);
-const jobSel=$('job'),lvlSel=$('lvl'),mer=$('mer'),mtags=$('mtags'),meBox=document.querySelector('.me'),JL=[];
+const jobSel=$('job'),jbtn=$('jbtn'),mer=$('mer'),mtags=$('mtags'),meBox=document.querySelector('.me'),JL=[];
 const meG=mk('g',{},map),meLab=mk('g',{},$('lab'));map.insertBefore(meG,watg);
 regs.forEach(g=>{g.am=g.n?meanXY(g.cells):[0,0];});
 if(typeof JOBS!=='undefined')JOBS.forEach(gr=>{
@@ -841,12 +905,12 @@ if(typeof JOBS!=='undefined')JOBS.forEach(gr=>{
 jobSel.options[0].textContent='직업 고르기 ('+JL.length+'개)';
 regs.forEach(g=>{g.jobs=JL.map((j,i)=>[i,(j.w.find(o=>o.g===g)||{w:0}).w]).filter(a=>a[1]>=.2).sort((a,b)=>b[1]-a[1]).slice(0,6);});
 let meKey='';
-// 나를 지켜라: 3년마다 배움 포인트 +1, 반년마다 멈추고 물결 카드 선택
-const PER=36,CD=12,CDC=8,mpt=$('mpt'),card=$('card'),stageEl=card.parentNode;
+// 나를 지켜라: 3년마다 배움 포인트 +1, 물결이 내 일에 닿기 직전마다 멈추고 물결 카드 선택
+const PER=36,CD=12,mpt=$('mpt'),card=$('card'),stageEl=card.parentNode;
 let cardG=null;
 const shp=(l,s)=>{const o=Array(NZ).fill(0);PROF[l].forEach((w,z)=>{o[Math.min(NZ-1,z+s)]+=w;});return o;};
 const pts=()=>1+Math.floor(Math.max(0,month)/PER)-GM.spent;
-const UP=25,dCost=p=>2*p.sh+1,mCost=(p,g)=>1+Math.round(g.h/20);
+const UP=25,dCost=p=>p.sh+1,mCost=(p,g)=>1+Math.round(g.h/20);
 const canMove=(p,g)=>!!g.n&&g!==p.g&&g.h<=p.g.h+UP; // 한 번에 높이 +25까지의 땅으로만
 const ENDC=regs.map(()=>0),calcEndC=()=>{ENDC.fill(0);events.forEach(e=>{const g=byId[e.peak];if(g&&e.cov>ENDC[g.idx])ENDC[g.idx]=e.cov;});};calcEndC();
 const risk=(j,l)=>j.w.reduce((s,o)=>s+o.w*pcov(PROF[l],ENDC[o.g.idx]),0)*100;
@@ -855,40 +919,42 @@ const zn=(pr,g)=>g.zones.filter((z,i)=>pr[i]>=.3).join('·');
 const harm=(p,pr,c)=>p.w*Math.max(0,pcov(pr,c)-pcov(pr,TC[p.g.idx]));
 function prof(p){p.pr=shp(ME.l,p.sh);let last=0;p.pr.forEach((w,z)=>{if(w>0)last=z;});p.hi=(last+1)/NZ;p.mid=p.pr.reduce((s,w,z)=>s+w*(z+.5)/NZ,0);}
 function resetGame(){
- Object.assign(GM,{spent:0,nd:0,nm:0,seen:new Set(),dec:null,pick:null,lp:-1,msg:'',av:null,p0:null,full:month<=0,st:'ok',over:null,sk:null,ov:false,res:null,mt:0,sd:null});
- if(ME)ME.p=ME.j.w.map(o=>({g:o.g,w:o.w,sh:0,x:-1,y:-1,tx:0,ty:0,sx:0,sy:0,ci:-1,cov:0,st:-1}));
+ Object.assign(GM,{spent:0,nd:0,nm:0,nx:0,dec:null,pick:null,lp:-1,lk:'',msg:'',fp:null,me:null,cb:0,bd:new Set(),full:month<=0,st:'ok',over:null,sk:null,ov:false,res:null,mt:0,sd:null});
+ FX.length=0;
+ if(ME)ME.p=ME.j.w.map(o=>({g:o.g,w:o.w,sh:0,sx:0,sy:0,cov:0,st:-1}));
  closeCard();renderMe();
 }
-function setJob(save){
+function setJob(save){ // 누구나 신입(l=0)으로 시작
  const j=jobSel.value===''?null:JL[+jobSel.value];
- ME=j?{j,l:PROF[+lvlSel.value]?+lvlSel.value:1,p:[]}:null;
+ ME=j?{j,l:0,p:[]}:null;
  resetGame();
- if(save)try{localStorage.setItem('awl-job',JSON.stringify(ME?{n:j.n,l:ME.l}:null));}catch(e){}
+ jbtn.innerHTML=ME?'🃏 '+esc(j.n)+'<small>다시 뽑기</small>':'🃏 직업 카드 뽑기';
+ if(save)try{localStorage.setItem('awl-job',JSON.stringify(ME?{n:j.n}:null));}catch(e){}
  capKey='';caption();
 }
 function renderMe(){
  meG.innerHTML='';meLab.innerHTML='';meKey='';
  if(!ME){mpt.hidden=true;updMe();return;}
  ME.p.sort((a,b)=>b.w-a.w);
- const a=ME.p[0];if(a!==GM.p0){if(GM.av){a.x=GM.av[0];a.y=GM.av[1];}a.ci=-1;GM.p0=a;}
+ const fp=meP();
  ME.p.forEach((p,k)=>{ // 내 일 구역을 금색으로 칠한다(물이 차면 그 위를 덮음)
   prof(p);
   const g=p.g,pr=p.pr,mx=Math.max(...pr),zd=Array(NZ).fill('');
   g.order.forEach((c,i)=>{const z=zk(i,g.n);if(pr[z]>0)zd[z]+=g.rs[i];});
   zd.forEach((d,z)=>{if(d)mk('path',{d,fill:'#ffd166','fill-opacity':(.1+.32*pr[z]/mx).toFixed(2),'data-g':g.idx,'data-z':z,class:FIN&&z<Math.round(TC[g.idx]*NZ)?'sk':''},meG);});
   const nx=+g.nm.getAttribute('x'),ny=+g.nm.getAttribute('y');
-  const t=mk('text',{x:nx,y:ny+15,class:'mel'},meLab);t.textContent=(k?'':'★ ')+'내 일 '+Math.round(p.w*100)+'%';
-  if(k){p.sx=nx;p.sy=ny+6;}
+  const t=mk('text',{x:nx,y:ny+15,class:'mel'},meLab);t.textContent=(p===fp?'★ ':'')+'내 일 '+Math.round(p.w*100)+'%';
+  if(p!==fp){p.sx=nx;p.sy=ny+6;}
  });
  mer.innerHTML='<span>AI가 덮은 내 일</span><b id="mpct"></b><em id="mst" class="mst"></em><div class="mbar">'+ME.p.map(p=>'<span style="width:'+(p.w*100).toFixed(1)+'%" title="'+esc(p.g.name)+' '+Math.round(p.w*100)+'%"><i></i></span>').join('')+'</div>';
  ME.pc=$('mpct');[...mer.querySelectorAll('.mbar i')].forEach((el,k)=>{ME.p[k].el=el;});
  const rk=risk(ME.j,ME.l);
- mtags.textContent=ME.j.n+' · '+LVL[ME.l]+(GM.nd||GM.nm?' · 배움 '+GM.nd+'번·이직 '+GM.nm+'번':'')+' · '+(rk<5?'물결이 거의 닿지 않는 직업(도전 거리 적음)':'그대로 두면 '+Math.floor((START+END)/12)+'년'+(END>REAL_END?'(가상)':'')+'까지 '+rk.toFixed(0)+'% 잠기는 직업')+' — '+ME.p.map(p=>p.g.name+' '+Math.round(p.w*100)+'% 「'+zn(p.pr,p.g)+'」').join(' · ');
- mpt.hidden=false;GM.lp=-1;updPts();updMe();fateUI();
+ mtags.textContent=ME.j.n+' · ★ '+RANK[rankOf()]+(GM.nd||GM.nm?' · 배움 '+GM.nd+'번·이직 '+GM.nm+'번':'')+' · '+(rk<5?'물결이 거의 닿지 않는 직업(도전 거리 적음)':'그대로 두면 '+Math.floor((START+END)/12)+'년'+(END>REAL_END?'(가상)':'')+'까지 '+rk.toFixed(0)+'% 잠기는 직업')+' — '+ME.p.map(p=>p.g.name+' '+Math.round(p.w*100)+'% 「'+zn(p.pr,p.g)+'」').join(' · ');
+ mpt.hidden=false;GM.lp=-1;GM.lk='';updPts();updMe();fateUI();
 }
 function fateUI(){const el=$('mst');if(!el)return;const st=GM.st||'ok';el.textContent=st==='lost'?'낙오 중 · 50% 아래로 되돌리면 복귀':st==='sunk'?'가라앉음':'';el.className='mst '+st;}
 function setFate(ns){
- const old=GM.st||'ok',p=ME.p[0];GM.st=ns;GM.sk=null;
+ const old=GM.st||'ok',p=meP();GM.st=ns;GM.sk=null;
  if(playing){
   if(ns==='lost'&&old==='ok')say(p,'lost','내 일 절반이 잠겼어… 물에 빠졌다!');
   else if(ns==='ok')say(p,'home','다시 땅으로 올라왔다!');
@@ -896,65 +962,88 @@ function setFate(ns){
  }
  fateUI();capKey='';
 }
-function showOver(){if(GM.over==null||!ME||GM.ov)return;if(GM.dec)endDec();else if(cardG)closeCard();GM.ov=true;GM.ax=GM.ay=null;openCard(ME.p[0].g);}
+function showOver(){if(GM.over==null||!ME||GM.ov)return;if(GM.dec)endDec();else if(cardG)closeCard();GM.ov=true;GM.ax=GM.ay=null;openCard(meP().g);}
 function restartRun(){armed=false;meBox.classList.remove('ask');GM.resume=false;GM.ov=false;if(cardG)closeCard();if(month===0)resetGame();setMonth(0);regs.forEach(g=>{DC[g.idx]=TC[g.idx];});playPos=0;hold=1.2;playing=true;setPlay();}
 function updPts(){
- if(!ME)return;const n=pts();if(n===GM.lp)return;
+ if(!ME)return;const n=pts(),lk=n+'|'+GM.cb;if(lk===GM.lk)return;GM.lk=lk;
  const up=GM.lp>=0&&n>GM.lp;GM.lp=n;
- mpt.innerHTML='배움 포인트 <b>'+Math.max(0,n)+'</b>';
- if(up){mpt.classList.remove('up');void mpt.offsetWidth;mpt.classList.add('up');if(playing&&ME.p[0].x>=0)say(ME.p[0],'adapt','3년 공부했다! 배움 포인트 +1');}
+ mpt.innerHTML='배움 포인트 <b>'+Math.max(0,n)+'</b>'+(GM.cb>1?'<span class="cb2">🔥 '+GM.cb+'연속 방어</span>':'');
+ if(up){mpt.classList.remove('up');void mpt.offsetWidth;mpt.classList.add('up');if(playing&&GM.me&&GM.me.x>=0){say(meP(),'adapt','3년 공부했다! 배움 포인트 +1');burst('text','📚 +1');}}
  if(cardG)renderCard();
 }
 function say(p,kind,text){const b=bubs.find(b=>b.q===p)||bubs.find(b=>!b.q)||bubs.reduce((a,b)=>a.life<b.life?a:b);Object.assign(b,{q:p,k:kind,t:text,w:0,life:BLIFE*1.5});}
+// 재미: 알림, 연속 방어, 업적, 승진, 성적
+const toastEl=$('toast'),TQ=[];let tBusy=false;
+function toast(t,cls){TQ.push([t,cls||'',performance.now()]);if(!tBusy)nextToast();}
+function nextToast(){let a=TQ.shift();while(a&&performance.now()-a[2]>5000)a=TQ.shift();/* 오래 밀린 알림은 건너뛴다 */if(!a){tBusy=false;return;}tBusy=true;toastEl.textContent=a[0];toastEl.className='toast on '+a[1];setTimeout(()=>{toastEl.className='toast '+a[1];setTimeout(nextToast,330);},a[1]==='wave'?1700:2400);}
+const BADGE={first:['🛡','첫 방어','물결을 처음 막았다'],streak3:['🔥','3연속 방어','물결을 세 번 연달아 막았다'],perfect:['💎','완벽 방어','한 물결을 하나도 잠기지 않고 막았다'],lucky:['🎲','강심장','30% 벼락치기에 성공했다'],move:['🧭','새 출발','이직으로 물결을 피했다'],master:['🎓','장인','가장 안쪽 구역까지 배웠다'],survive:['🏝','끝까지 생존','가라앉지 않고 끝까지 버텼다'],flawless:['💯','무결점','방어율 100%']};
+function award(k){if(!ME||GM.bd.has(k))return;GM.bd.add(k);toast('🏅 업적 달성 · '+BADGE[k][0]+' '+BADGE[k][1]);}
+function judge(ok){if(ok){GM.cb++;award('first');if(GM.cb>=3)award('streak3');}else GM.cb=0;updPts();}
+function levelUp(r0,txt){ // 배우면 '나'가 안쪽으로 걸어가고, 가장 깊이 배운 조각 기준으로 직급이 오른다
+ burst('ring');burst('spark');burst('text',txt||'▲ 안쪽으로!');
+ const r=rankOf();if(r>r0){burst('text','🎉 승진! '+RANK[r],'#7fd8a8',1);toast('🎉 승진! 이제 '+RANK[r]+'입니다');if(r===4)award('master');}
+}
+const GRADES=[[90,'S','🌟','AI와 함께 걷는 장인'],[70,'A','🏄','물결을 타는 서퍼'],[45,'B','🛟','끝내 버틴 생존자'],[20,'C','🪵','아슬아슬한 표류자'],[-1,'D','🌊','물결에 삼켜진 개척자']];
+function grade(){if(!ME)return null;const bp=basePct();if(bp<5)return null;const v=Math.max(0,(bp-mePct())/bp*100);return {v,g:GM.over!=null?GRADES[4]:GRADES.find(a=>v>=a[0])};}
+function gradeHtml(){
+ if(!ME)return '';const r=grade();
+ return (r?'<div class="gradeb"><span class="gl">'+r.g[1]+'</span><div><b>'+r.g[2]+' '+r.g[3]+'</b><span>'+esc(ME.j.n)+' · ★ '+RANK[rankOf()]+' · 방어율 '+r.v.toFixed(0)+'%'+(GM.over!=null?' · 가라앉음':'')+'</span></div></div>':'<div class="gradeb"><span class="gl">–</span><div><b>🏝 물결이 거의 닿지 않은 직업</b><span>'+esc(ME.j.n)+' · 지킬 것이 별로 없어 등급이 없습니다</span></div></div>')+
+  '<div class="bdg">'+Object.keys(BADGE).map(k=>'<i'+(GM.bd.has(k)?'':' class="off"')+' title="'+BADGE[k][2]+'">'+BADGE[k][0]+' '+BADGE[k][1]+'</i>').join('')+'</div>';
+}
 function deepen(p){
  const c=dCost(p);if(GM.over!=null||!canDeep(p)||pts()<c)return false;
- GM.spent+=c;GM.nd++;p.sh++;p.st=-1;renderMe();
- say(p,'adapt','더 깊이 배웠다! 이제 「'+zn(p.pr,p.g)+'」 일');
+ const r0=rankOf();GM.spent+=c;GM.nd++;p.sh++;p.st=-1;GM.fp=p;renderMe();
+ say(p,'adapt','더 깊이 배웠다! 이제 「'+zn(p.pr,p.g)+'」 일');levelUp(r0);
  return true;
 }
 function moveTo(p,g){
  const c=mCost(p,g);if(GM.over!=null||!canMove(p,g)||pts()<c)return false;
  GM.spent+=c;GM.nm++;
  const t=ME.p.find(o=>o.g===g);
- if(t){t.w+=p.w;ME.p.splice(ME.p.indexOf(p),1);}else{p.g=g;p.sh=0;p.ci=-1;p.st=-1;}
- renderMe();
- say(t||p,'move','「'+g.name+'」 일을 새로 시작!');
+ if(t){t.w+=p.w;ME.p.splice(ME.p.indexOf(p),1);}else{p.g=g;p.sh=0;p.st=-1;}
+ GM.fp=t||p;renderMe();
+ say(t||p,'move','「'+g.name+'」 일을 새로 시작!');burst('ring',0,'#8fd0ff');burst('text','🧭 새 출발!','#8fd0ff');
  return true;
 }
-// 물결 카드: 반년마다(1월·7월) 덱에서 카드 3장을 무작위로 뽑아 하나를 고른다(확률 카드는 주사위를 굴린다)
-// 균형(실제 데이터 모의 실험, 욕심껏 고르는 전략): 방어율 중앙값 신입 64% · 경력 97% · 전문가 100%
+// 물결 카드: 내 일을 1% 넘게 잠기게 할 사건 직전에 멈추고, 덱에서 카드 3장을 무작위로 뽑아 하나를 고른다(확률 카드는 주사위)
+// 한 번 멈추면 그 달부터 반년 동안의 물결을 한 카드로 막는다 · 균형(실제 데이터 모의 실험, 물결마다 욕심껏 고르는 신입): 2026년까지 물결 4~6번, 방어율 중앙값 약 47%
 const DECK={
  deep:{i:'📚',n:'파고들기',w:3,d:'한 구역 안쪽의 어려운 일로'},
  grad:{i:'🎓',n:'대학원',w:1.1,d:'두 구역 안쪽으로 한 번에 · 1점 할인'},
  tool:{i:'🤖',n:'AI 도구 익히기',w:2,d:'AI를 내 도구로 · 성공하면 한 구역 안쪽'},
- cram:{i:'🎲',n:'벼락치기',w:1.8,d:'물결 앞에서만 · 공짜로 운에 건다'},
+ cram:{i:'🎲',n:'벼락치기',w:1.8,d:'공짜지만 운에 건다 · 성공하면 한 구역 안쪽'},
  mentor:{i:'⭐',n:'멘토를 만나다',w:.4,d:'한 판에 한 번뿐인 행운! 공짜로 한 구역 안쪽'},
  move:{i:'🧭',n:'이직',w:2.2,d:'다른 땅으로 · 갈 곳 고르기'},
  side:{i:'💼',n:'부업',w:1.2,d:'포인트를 번다 · 3년에 한 번'}
 };
 const cStep=k=>k==='grad'?2:k==='move'||k==='side'?0:1,cProb=k=>k==='tool'?.7:k==='cram'?.3:1;
 const mvMin=p=>Math.min(99,...regs.filter(o=>canMove(p,o)).map(o=>mCost(p,o)));
-const cCost=(k,p)=>k==='deep'?dCost(p):k==='grad'?4*p.sh+3:k==='tool'?Math.max(1,2*p.sh):k==='move'?mvMin(p):0;
-const HY=6,hy=m=>{const a=START+m;return Math.floor(a/12)+'년 '+(a%12<6?'상반기':'하반기');};
+const cCost=(k,p)=>k==='deep'?dCost(p):k==='grad'?2*p.sh+2:k==='tool'?Math.max(1,p.sh):k==='move'?mvMin(p):0;
+const HY=6,TH=.01;
 const wcov=(g,b)=>events.reduce((m,e)=>e.peak===g.id&&e.i>=b&&e.i<b+HY&&e.cov>m?e.cov:m,0);
 const hh=(w,g,pr,c)=>w*Math.max(0,pcov(pr,c)-pcov(pr,TC[g.idx]));
-const totH=(b,p,pr)=>ME.p.reduce((s,o)=>s+hh(o.w,o.g,o===p?pr:o.pr,b==null?ENDC[o.g.idx]:wcov(o.g,b)),0); // b 없으면 끝까지
-const vh=(d,pr)=>totH(d.calm?null:d.b,d.p,pr||d.p.pr);
-function mkWave(b){ // 다가올 반년(b~b+5월)에 내 일에 닿는 물결
- const dw=totH(b),pw=o=>hh(o.w,o.g,o.pr,wcov(o.g,b)),pf=o=>hh(o.w,o.g,o.pr,ENDC[o.g.idx]);
- const by=f=>ME.p.reduce((a,o)=>f(o)>f(a)?o:a,ME.p[0]);
- const calm=dw<.0005,p=calm?by(pf):by(pw),d={b,p,calm};
+const totH=(b,p,pr)=>ME.p.reduce((s,o)=>s+hh(o.w,o.g,o===p?pr:o.pr,wcov(o.g,b)),0);
+const vh=(d,pr)=>totH(d.b,d.p,pr||d.p.pr);
+function mkWave(b){ // b월부터 반년(b~b+5월) 동안 내 일에 닿는 물결 · 가장 많이 잠길 조각을 지킨다
+ const pw=o=>hh(o.w,o.g,o.pr,wcov(o.g,b)),p=ME.p.reduce((a,o)=>pw(o)>pw(a)?o:a,ME.p[0]),d={b,p};
  d.v=vh(d);d.ev=regs.filter(g=>ME.p.some(o=>o.g===g)&&wcov(g,b)>TC[g.idx]);
  return d;
 }
-function wave(a,b){for(let m=a+1;m<=b;m++){if(m%HY||m<HY||GM.seen.has(m))continue;GM.seen.add(m);return m;}return 0;}
-function mvOpts(d){ // 이직할 곳: 높이 +25까지의 땅, 반년 뒤(잔잔하면 끝에) 잠겨 있을 내 일이 적은 순 · 이미 잠긴 땅으로 가면 그만큼 바로 잠긴다
- const p=d.p,c=g=>d.calm?ENDC[g.idx]:Math.max(TC[g.idx],wcov(g,d.b)),at=(w,g,pr)=>w*pcov(pr,c(g));
+function wave(a,b){ // a~b월 사이에 내 일을 TH 넘게 잠기게 할 첫 사건의 달(없으면 0) · 한 번 멈추면 반년 동안은 다시 멈추지 않는다
+ for(const e of events){
+  if(e.i<=a||e.i<GM.nx)continue;if(e.i>b)break;
+  const p=ME.p.find(o=>o.g.id===e.peak);
+  if(p&&hh(p.w,p.g,p.pr,e.cov)>=TH){GM.nx=e.i+HY;return e.i;}
+ }
+ return 0;
+}
+function mvOpts(d){ // 이직할 곳: 높이 +25까지의 땅, 반년 뒤 잠겨 있을 내 일이 적은 순 · 이미 잠긴 땅으로 가면 그만큼 바로 잠긴다
+ const p=d.p,c=g=>Math.max(TC[g.idx],wcov(g,d.b)),at=(w,g,pr)=>w*pcov(pr,c(g));
  const rest=ME.p.reduce((s,o)=>o===p?s:s+at(o.w,o.g,o.pr),0),k=pts();d.t0=rest+at(p.w,p.g,p.pr);
  return regs.filter(g=>canMove(p,g)).map(g=>{const t=ME.p.find(o=>o.g===g),pr=t?t.pr:shp(ME.l,0);return {g,c:mCost(p,g),v:rest+at(p.w,g,pr),n:p.w*pcov(pr,TC[g.idx])};}).sort((a,b)=>(a.c>k)-(b.c>k)||a.v-b.v||a.c-b.c); // 갈 수 있는 곳 먼저
 }
-function deal(d){ // 벼락치기는 물결이 오는 반년에만, 부업은 2년에 한 번, 멘토는 한 판에 한 번
- const p=d.p,ok=k=>k==='move'?mvMin(p)<99:k==='side'?GM.sd==null||d.b-GM.sd>=36:k==='mentor'?!GM.mt&&canDeep(p):k==='cram'?!d.calm&&canDeep(p):k==='grad'?canDeep(p)&&shp(ME.l,p.sh+1)[NZ-1]<.999:canDeep(p);
+function deal(d){ // 부업은 3년에 한 번, 멘토는 한 판에 한 번
+ const p=d.p,ok=k=>k==='move'?mvMin(p)<99:k==='side'?GM.sd==null||d.b-GM.sd>=36:k==='mentor'?!GM.mt&&canDeep(p):k==='grad'?canDeep(p)&&shp(ME.l,p.sh+1)[NZ-1]<.999:canDeep(p);
  const pool=Object.keys(DECK).filter(ok),hand=[],sure=pool.filter(k=>k==='deep'||k==='move');
  if(sure.length)hand.push(sure[Math.floor(Math.random()*sure.length)]);
  while(hand.length<3){
@@ -967,7 +1056,7 @@ function deal(d){ // 벼락치기는 물결이 오는 반년에만, 부업은 2�
  return hand;
 }
 function cardBtn(k,p,d){
- const c=DECK[k],n=pts(),cost=cCost(k,p),st=cStep(k),pr=cProb(k),L=d.calm?'끝까지 ':'이번 반년 ',f=v=>(v*100).toFixed(1);
+ const c=DECK[k],n=pts(),cost=cCost(k,p),st=cStep(k),pr=cProb(k),L='피해 ',f=v=>(v*100).toFixed(1);
  const mo=k==='move'?mvOpts(d)[0]:null;
  const eff=st?L+f(d.v)+'→'+f(vh(d,shp(ME.l,p.sh+st)))+'%':mo?'잠긴 내 일 '+f(d.t0)+'→'+f(mo.v)+'%':L+f(d.v)+'% 그대로';
  const chip=k==='side'?'<span class="co g">포인트 +1</span>':cost?'<span class="co">배움 '+cost+'점'+(k==='move'?'부터':'')+'</span>':'<span class="co g">공짜</span>';
@@ -977,29 +1066,35 @@ function playCard(k){
  const d=GM.dec,p=d.p,c=DECK[k];if(GM.res)return;
  const cost=cCost(k,p);if(pts()<cost)return;
  if(k==='move'){GM.pick=p;GM.msg='';renderCard();return;}
- if(k==='side'){GM.spent--;GM.sd=d.b;GM.res={k,ok:1,x:d.v,y:d.v,t:'배움 포인트 +1',s:'부업을 시작했습니다. 다음 물결에 쓸 포인트를 벌었습니다'};GM.rt=2.4;say(p,'adapt','부업 시작! 포인트 +1');updPts();renderCard();return;}
+ if(k==='side'){GM.spent--;GM.sd=d.b;GM.res={k,ok:1,x:d.v,y:d.v,t:'배움 포인트 +1',s:'부업을 시작했습니다. 이번 물결은 그대로 맞지만 다음 물결에 쓸 포인트를 벌었습니다'};GM.rt=2.4;say(p,'adapt','부업 시작! 포인트 +1');burst('text','💼 +1');judge(false);renderCard();return;}
  GM.spent+=cost;if(k==='mentor')GM.mt=1;
  const fin=ok=>{
   if(GM.dec!==d)return;
+  const r0=rankOf();
   if(ok){p.sh+=cStep(k);GM.nd++;p.st=-1;}
-  const y=ok?vh(d,shp(ME.l,p.sh)):d.v;
-  GM.res={k,ok,x:d.v,y,t:!ok?'실패… 그대로입니다':d.calm?(y<d.v-.0005?'미리 대비했다!':'배웠지만 달라진 건 없다'):y<=.0005?'완벽 방어!':y<d.v-.0005?'피해를 줄였다!':'효과가 없었다…',s:ok?'이제 「'+zn(shp(ME.l,p.sh),p.g)+'」 일 위주':'포인트만 날렸습니다'};GM.rt=2.6;
+  const y=ok?vh(d,shp(ME.l,p.sh)):d.v,df=ok&&y<d.v-.0005;
+  GM.res={k,ok,x:d.v,y,t:!ok?'실패… 그대로입니다':y<=.0005?'완벽 방어!':df?'피해를 줄였다!':'효과가 없었다…',s:ok?'이제 「'+zn(shp(ME.l,p.sh),p.g)+'」 일 위주':'포인트만 날렸습니다'};GM.rt=2.6;
+  judge(df);if(df&&y<=.0005)award('perfect');if(ok&&k==='cram')award('lucky');GM.res.cb=GM.cb;
   renderMe();renderCard();
   say(p,ok?'adapt':'edge',ok?(k==='mentor'?'멘토 덕분에 한 단계 성장!':'더 깊이 배웠다!'):'망했다… 다음엔 꼭');
+  if(ok)levelUp(r0,k==='grad'?'▲▲ 두 구역 안쪽으로!':k==='cram'?'🎲 대박! 안쪽으로!':'▲ 안쪽으로!');else burst('text','💦 실패…','#ff9d9d');
  };
  if(cProb(k)<1){GM.res={k,roll:1};updPts();renderCard();setTimeout(()=>fin(Math.random()<cProb(k)),RM?200:900);}
  else fin(true);
 }
 function startDec(th){
- GM.dec=th;th.hand=deal(th);GM.cd=GM.cd0=!th.calm?CD:th.hand.some(k=>cCost(k,th.p)<=pts())?CDC:4;GM.pick=null;GM.res=null;GM.msg='';GM.ax=GM.ay=null;
- openCard(th.p.g);
+ GM.dec=th;th.hand=deal(th);GM.cd=GM.cd0=CD;GM.pick=null;GM.res=null;GM.msg='';GM.ax=GM.ay=null;GM.fp=th.p;
+ openCard(th.p.g);renderMe();
  const r=card.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)card.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
- say(th.p,th.calm?'adapt':'edge',th.calm?'잔잔한 반년, 뭘 해 둘까?':'물결이 온다… 어떡하지?');
+ say(th.p,'edge','물결이 온다… 어떡하지?');
+ stageEl.classList.remove('quake');void stageEl.offsetWidth;stageEl.classList.add('quake'); // 물결이 덮칠 때 지도가 흔들린다
+ toast('🌊 물결이 온다! '+th.ev.map(g=>'「'+g.name+'」').join(' '),'wave');
 }
 function endDec(){GM.dec=null;GM.pick=null;GM.res=null;GM.msg='';if(cardG&&hlReg!==cardG)highlight(cardG);closeCard();}
 function mvDone(g){
  const d=GM.dec,o=d&&mvOpts(d).find(x=>x.g===g),t0=d&&d.t0;GM.pick=null;if(!o||!moveTo(d.p,g)){GM.pick=d&&d.p;return;}
- GM.res={k:'move',ok:1,x:t0,y:o.v,lab:(d.calm?Math.floor((START+END)/12)+'년에':'반년 뒤')+' 잠겨 있을 내 일',t:'「'+g.name+'」 땅으로 이직!',s:LVL[ME.l]+' 기본 구역부터 새로 시작합니다'};GM.rt=2.6;
+ const df=o.v<t0-.0005;judge(df);if(df)award('move');
+ GM.res={k:'move',ok:1,x:t0,y:o.v,cb:GM.cb,lab:'반년 뒤 잠겨 있을 내 일',t:'「'+g.name+'」 땅으로 이직!',s:LVL[ME.l]+' 기본 구역부터 새로 시작합니다'};GM.rt=2.6;
  highlight(cardG);renderCard();
 }
 // 땅 카드: 구역 상태·지난 사건·이 땅의 직업, 내 일을 고른 뒤에는 배우기·옮겨 오기
@@ -1034,9 +1129,9 @@ function renderCard(){
  let h;
  if(GM.ov){
   h='<div class="ch warn"><b>★ 나는 따라가지 못했습니다</b><span>'+kfmt(GM.over)+'</span></div><p>내 일의 '+mePct().toFixed(0)+'%가 AI의 바다에 잠겨, 나는 끝내 가라앉았습니다. 이번 판은 여기서 끝입니다.</p><div class="cb">'+
-   cbtn('retry','2010년부터 다시 도전','같은 직업·경력으로 처음부터')+cbtn('watch','끝까지 지켜보기','더는 선택할 수 없고, 결과는 마지막에 나옵니다')+'</div>';
+   cbtn('retry','2010년부터 다시 도전','같은 직업의 신입으로 처음부터')+cbtn('watch','끝까지 지켜보기','더는 선택할 수 없고, 결과는 마지막에 나옵니다')+'</div>';
  }else if(GM.dec&&GM.pick){
-  const d=GM.dec,q=GM.pick,os=mvOpts(d),L=d.calm?Math.floor((START+END)/12)+'년에':'반년 뒤',f=v=>(v*100).toFixed(1);
+  const d=GM.dec,q=GM.pick,os=mvOpts(d),L='반년 뒤',f=v=>(v*100).toFixed(1);
   h='<div class="ch"><b>🧭 어디로 옮길까요?</b><span>배움 포인트 '+n+'</span>'+X2+'</div><p>내 일 중 「'+esc(q.g.name)+'」 '+Math.round(q.w*100)+'%를 옮깁니다. 옮긴 땅에서는 '+LVL[ME.l]+' 기본 구역부터 다시 시작하고(이미 잠긴 구역이면 바로 잠김), 한 번에 높이 '+UP+' 넘게 높은 땅으로는 못 갑니다. 그대로 있으면 '+L+' 내 일 <b class="mine">'+f(d.t0)+'%</b>가 잠겨 있습니다.</p>'+
    '<ul class="mvl">'+os.map((o,k)=>'<li><button type="button" data-a="mvto" data-g="'+o.g.idx+'"'+(n<o.c?' disabled':'')+'><b>'+(k===0&&n>=o.c&&o.v<d.t0-.0005?'👍 ':'')+esc(o.g.name)+'</b><span>높이 '+o.g.h+(ME.p.some(t=>t.g===o.g)?' · 내 일과 합침':'')+'</span><em class="'+(o.v<d.t0-.0005?'up':o.v>d.t0+.0005?'dn':'')+'">'+L+' '+f(d.t0)+'→'+f(o.v)+'%'+(o.n>.0005?' · 바로 '+f(o.n)+'% 잠김':'')+'</em><i>'+(n<o.c?'포인트 부족 · ':'')+'배움 '+o.c+'점</i></button></li>').join('')+'</ul><div class="cb">'+cbtn('back','← 카드로 돌아가기')+'</div>';
  }else if(GM.dec&&GM.res){
@@ -1044,16 +1139,14 @@ function renderCard(){
   if(r.roll)h='<div class="rs roll"><div class="i">🎲</div><b>두근두근…</b><p>'+c.i+' '+c.n+' · 성공 확률 '+Math.round(cProb(r.k)*100)+'%</p></div>';
   else{
    const w=r.x>0?Math.min(100,r.y/r.x*100):0;
-   h='<div class="rs '+(r.ok&&r.y<r.x-.0005||r.k==='side'?'ok':'no')+'"><div class="i">'+(r.ok?c.i:'💦')+'</div><b>'+esc(r.t)+'</b><p>'+esc(r.s)+'</p><div class="hb"><i id="hbi" style="width:'+(r.an?w:100)+'%"></i></div><div class="sec">'+(r.lab||(GM.dec.calm?Math.floor((START+END)/12)+'년까지':'이번 반년에')+' 더 잠길 내 일')+' '+(r.x*100).toFixed(1)+'% →<b class="mine">'+(r.y*100).toFixed(1)+'%</b></div></div><div class="cb">'+cbtn('go','계속 ▶')+'</div>';
+   h='<div class="rs '+(r.ok&&r.y<r.x-.0005||r.k==='side'?'ok':'no')+'"><div class="i">'+(r.ok?c.i:'💦')+'</div><b>'+esc(r.t)+'</b><p>'+esc(r.s)+'</p><div class="hb"><i id="hbi" style="width:'+(r.an?w:100)+'%"></i></div><div class="sec">'+(r.lab||'반년 동안 더 잠길 내 일')+' '+(r.x*100).toFixed(1)+'% →<b class="mine">'+(r.y*100).toFixed(1)+'%</b></div>'+(r.cb>1?'<div class="stk2">🔥 '+r.cb+'연속 방어!</div>':'')+'</div><div class="cb">'+cbtn('go','계속 ▶')+'</div>';
    if(!r.an){r.an=1;setTimeout(()=>{const i=$('hbi');if(i)i.style.width=w+'%';},60);}
   }
  }else if(GM.dec){
-  const d=GM.dec,q=d.p,yr=Math.floor((START+END)/12),vt=d.b>REAL_END?' · <span class="vb">가상</span>':'';
-  h=(d.calm?'<div class="wv calm"><span class="ic">🌤</span><div><b>잔잔한 반년</b><div class="sec">'+hy(d.b)+vt+'</div></div><div class="stk"><big>'+(d.v*100).toFixed(1)+'%</big><small>'+yr+'년까지 더 잠길 내 일</small></div></div>'+
-    '<p>이번 반년엔 내 일에 닿는 물결이 없습니다. '+(d.v>.0005?'미리 배워 두거나 포인트를 모아 다음 물결에 대비하세요.':'이 직업은 '+yr+'년까지 거의 잠기지 않습니다.')+'</p>'
-   :'<div class="wv"><span class="ic">🌊</span><div><b>물결이 온다!</b><div class="sec">'+hy(d.b)+vt+'</div></div><div class="stk"><big>+'+(d.v*100).toFixed(1)+'%</big><small>이번 반년에 더 잠길 내 일</small></div></div>'+
-    '<p>AI가 '+d.ev.map(o=>'「'+esc(o.name)+'」 땅의 「'+esc(o.zones[Math.round(wcov(o,d.b)*NZ)-1])+'」').join(', ')+' 구역까지 해내려 합니다. <b class="mine">카드 한 장</b>을 고르세요.</p>')+
-   '<div class="dk">'+d.hand.map(k=>cardBtn(k,q,d)).join('')+'</div><div class="cb">'+cbtn('hold',(d.calm?'🌴 쉬어 가기':'🛟 그냥 버티기')+' <small style="display:inline">· 포인트를 아껴 둔다</small>','',0,' class="hd"')+
+  const d=GM.dec,q=d.p,vt=d.b>REAL_END?' · <span class="vb">가상</span>':'';
+  h='<div class="wv"><span class="ic">🌊</span><div><b>물결이 온다!</b><div class="sec">'+kfmt(d.b)+vt+(GM.cb?' · 🔥 '+GM.cb+'연속 방어 중':'')+'</div></div><div class="stk"><big>+'+(d.v*100).toFixed(1)+'%</big><small>앞으로 반년 동안 더 잠길 내 일</small></div></div>'+
+   '<p>AI가 '+d.ev.map(o=>'「'+esc(o.name)+'」 땅의 「'+esc(o.zones[Math.round(wcov(o,d.b)*NZ)-1])+'」').join(', ')+' 구역까지 해내려 합니다. <b class="mine">카드 한 장</b>을 고르세요.</p>'+
+   '<div class="dk">'+d.hand.map(k=>cardBtn(k,q,d)).join('')+'</div><div class="cb">'+cbtn('hold','🛟 그냥 버티기 <small style="display:inline">· 포인트를 아껴 둔다</small>','',0,' class="hd"')+
    '</div><div class="cdb"><i id="cdi"></i></div><div class="sec">배움 포인트 <b class="mine">'+n+'</b> · <span id="cdn"></span> · 내 일 '+mePct().toFixed(0)+'% 잠김(50%↑ 낙오, 80%↑ 끝)</div>';
  }else{
   const p=ME&&ME.p.find(o=>o.g===g),pe=g.ev.filter(e=>e.i<=month),fe=g.ev.length-pe.length;
@@ -1070,7 +1163,7 @@ function renderCard(){
  }
  card.className='card'+(GM.dec&&!GM.pick?' dec':'');card.innerHTML=h;cdUpd();
 }
-function cdUpd(){if(!GM.dec||GM.pick||GM.res)return;const i=$('cdi'),t=$('cdn');if(!i)return;const r=Math.max(0,GM.cd/GM.cd0);i.style.width=(r*100)+'%';const s=Math.ceil(GM.cd)+'초 뒤 '+(GM.dec.calm?'쉬어 가기':'버티기')+(playing?'':' (일시정지)');if(t.textContent!==s)t.textContent=s;}
+function cdUpd(){if(!GM.dec||GM.pick||GM.res)return;const i=$('cdi'),t=$('cdn');if(!i)return;const r=Math.max(0,GM.cd/GM.cd0);i.style.width=(r*100)+'%';const s=Math.ceil(GM.cd)+'초 뒤 버티기'+(playing?'':' (일시정지)');if(t.textContent!==s)t.textContent=s;}
 card.addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b||b.disabled)return;
  const a=b.dataset.a;
@@ -1082,7 +1175,7 @@ card.addEventListener('click',ev=>{
  else if(a==='mvto'){if(GM.dec&&GM.pick)mvDone(regs[+b.dataset.g]);}
  else if(a==='go'){if(GM.dec)endDec();}
  else if(a==='back'){GM.pick=null;highlight(cardG);renderCard();}
- else if(a==='hold'){if(GM.dec){if(!GM.dec.calm)say(GM.dec.p,'edge','버텨 보자');endDec();}}
+ else if(a==='hold'){if(GM.dec){say(GM.dec.p,'edge','버텨 보자');judge(false);endDec();}}
  else if(a==='mv'){const q=ME.p[+b.dataset.p];if(q&&moveTo(q,cardG))renderCard();}
  else if(a==='job'){jobSel.value=b.dataset.j;onPick();}
  if(cardG)placeCard(GM.ax,GM.ay);
@@ -1090,7 +1183,7 @@ card.addEventListener('click',ev=>{
 card.addEventListener('mouseover',e=>{const b=e.target.closest('[data-g]');if(b&&GM.pick)highlight(regs[+b.dataset.g]);});
 card.addEventListener('mouseout',e=>{if(GM.pick&&e.target.closest('[data-g]')&&cardG)highlight(cardG);});
 function onLand(g,e){
- if(GM.dec||GM.ov)return;
+ if(GM.dec||GM.ov||!jdEl.hidden)return;
  if(cardG===g){closeCard();return;}
  GM.ax=e.clientX;GM.ay=e.clientY;openCard(g,e.clientX,e.clientY);
 }
@@ -1124,19 +1217,56 @@ function saveBest(){ // 최고 기록 = 방어율(그대로 뒀을 때 잠길 �
 const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 let armed=!RM;
 function autoStart(ms){if(!armed)return;armed=false;meBox.classList.remove('ask');setTimeout(()=>{if(!playing&&month===0&&!cardG){playPos=0;hold=ME?1.2:0;playing=true;setPlay();}},ms);}
-// 게임 도중 직업·경력을 바꾸면 공짜 이직이 되므로 2010년부터 새로 시작
+// 게임 도중이나 끝난 뒤 직업을 바꾸면 2010년부터 새로 시작(도중에 바꾸면 공짜 이직이 되므로)
 function onPick(){
- const mid=month>0&&month<END;setJob(true);
- if(mid&&ME){restartRun();say(ME.p[0],'adapt','2010년부터 새로 시작!');}
- else if(ME)autoStart(1200);
+ const mid=month>0;setJob(true);
+ if(mid&&ME){restartRun();say(meP(),'adapt','2010년부터 새로 시작!');}
+ else if(ME){armed=!RM;autoStart(900);}
 }
 jobSel.addEventListener('change',onPick);
-lvlSel.addEventListener('change',onPick);
 function restoreJob(){
  let v=null;try{v=JSON.parse(localStorage.getItem('awl-job')||'null');}catch(e){}
- if(v&&v.n){const i=JL.findIndex(j=>j.n===v.n);if(i>=0){jobSel.value=String(i);lvlSel.value=String(v.l>=0&&v.l<3?v.l:1);}}
+ if(v&&v.n){const i=JL.findIndex(j=>j.n===v.n);if(i>=0)jobSel.value=String(i);}
  setJob(false);
 }
+// 직업 카드 뽑기: 154개 직업에서 서로 다른 분야의 3장을 뽑아 하나를 고른다 · 다시 뽑기 3번, 이름으로 찾기
+const jdEl=$('jd'),GIC={'경영·관리':'💼','IT·개발':'💻','과학·공학·연구':'🔬','보건·의료':'🩺','교육':'📖','법률·행정·공공':'⚖️','금융·회계·사무':'📊','문화·예술·미디어':'🎨','영업·판매·고객 서비스':'🛍️','음식·미용·생활 서비스':'🍳','돌봄·사회복지':'🤝','운송·물류':'🚚','제조·생산':'🏭','건설·설비·수리':'🔧','농림어업':'🌾','보안·군·단순노무':'🦺'};
+const TIER=[['🏝','평온'],['🌱','무난'],['⚡','도전'],['🔥','가시밭길']],tierOf=r=>r>=70?3:r>=40?2:r>=15?1:0;
+let JD={hand:[],re:3,q:'',resume:false};
+function dealJobs(){const h=[],gs=new Set();for(let n=0;h.length<3&&n<300;n++){const i=Math.floor(Math.random()*JL.length);if(h.includes(i)||gs.has(JL[i].gr)&&n<200)continue;h.push(i);gs.add(JL[i].gr);}return h;}
+function jobCard(i){
+ const j=JL[i],r=risk(j,0),t=tierOf(r);
+ return '<button type="button" class="jc t'+t+'" data-j="'+i+'"><span class="i">'+(GIC[j.gr]||'🃏')+'</span><span class="gr">'+esc(j.gr)+'</span><b>'+esc(j.n)+'</b><span class="lw">'+j.w.slice(0,3).map(o=>esc(o.g.name)+' '+Math.round(o.w*100)+'%').join(' · ')+'</span><span class="rk">'+TIER[t][0]+' '+TIER[t][1]+' '+'★'.repeat(Math.max(1,Math.ceil(r/20)))+'</span><em>그대로 두면 '+Math.floor((START+END)/12)+'년까지 '+r.toFixed(0)+'% 잠김</em></button>';
+}
+function renderJD(){
+ const q=JD.q.trim(),list=q?JL.map((j,i)=>i).filter(i=>JL[i].n.includes(q)||JL[i].gr.includes(q)).slice(0,3):JD.hand;
+ jdEl.querySelector('.jdk').innerHTML=list.length?list.map(jobCard).join(''):'<div class="nf">「'+esc(q)+'」 직업 카드가 없습니다</div>';
+ const re=jdEl.querySelector('.re');re.disabled=!JD.re||!!q;re.innerHTML='🔄 다시 뽑기 <small>'+JD.re+'번</small>';
+}
+function openJD(){
+ if(GM.dec||!JL.length)return;
+ if(cardG)closeCard();forkEl.hidden=true;
+ const was=playing;if(playing){playing=false;setPlay();}
+ JD={hand:dealJobs(),re:3,q:'',resume:was};armed=false;meBox.classList.remove('ask');
+ jdEl.innerHTML='<div class="ch"><b>🃏 직업 카드를 뽑으세요</b><span>누구나 신입으로 시작합니다</span><button class="x" type="button" data-a="x" aria-label="닫기">×</button></div><p>카드 한 장을 고르면 그 직업의 <b class="mine">★ 나</b>가 되어 2010년부터 AI의 물결을 버팁니다.'+(ME&&month>0?' 지금 판은 처음부터 다시 시작합니다.':'')+' 위험할수록 물결이 거세고, 지켜 냈을 때 등급이 빛납니다.</p><div class="jdk"></div><div class="jdb"><button type="button" class="re" data-a="re"></button><input id="jq" type="search" placeholder="🔍 내 직업 찾기 (예: 간호사)" aria-label="직업 이름으로 찾기" autocomplete="off">'+(ME?'':'<button type="button" data-a="watch">그냥 지켜보기</button>')+'</div>';
+ renderJD();jdEl.hidden=false;
+ if(month>0||ME){const r=jdEl.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)jdEl.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});}
+ $('jq').addEventListener('input',e=>{JD.q=e.target.value;renderJD();});
+}
+function closeJD(){jdEl.hidden=true;if(JD.resume&&month<END){playPos=month;hold=0;playing=true;setPlay();}else if(!ME&&month===0)meBox.classList.add('ask');else if(month>=END&&END===REAL_END&&!FIN)showFork();}
+jdEl.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.j!=null){ // 고른 카드가 떠오르고 나머지는 흐려진 뒤 시작
+  const k=jdEl.querySelector('.jdk');if(k.classList.contains('go'))return;k.classList.add('go');b.classList.add('pk');
+  setTimeout(()=>{jdEl.hidden=true;jobSel.value=b.dataset.j;onPick();toast('🃏 '+JL[+b.dataset.j].n+' 신입으로 시작!');},RM?0:650);return;
+ }
+ const a=b.dataset.a;
+ if(a==='re'){if(JD.re>0){JD.re--;JD.hand=dealJobs();renderJD();}}
+ else if(a==='x')closeJD();
+ else if(a==='watch'){jdEl.hidden=true;armed=true;autoStart(200);}
+});
+jbtn.addEventListener('click',()=>{if(jdEl.hidden)openJD();else closeJD();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!jdEl.hidden)closeJD();});
 function setPlay(){playBtn.textContent=playing?'❚❚':'▶';playBtn.setAttribute('aria-label',playing?'일시정지':'재생');caption();}
 playBtn.addEventListener('click',()=>{
  armed=false;meBox.classList.remove('ask');GM.resume=false;
@@ -1163,7 +1293,7 @@ function setFut(f){ // 실제(~2026) ↔ 가상 미래(~2035): 2026년 끝에서
 // 실제 기록(2026년)이 끝나면: 가상 미래로 이어 갈지 묻는다
 function showFork(){
  if(cardG&&!GM.ov)closeCard();
- forkEl.innerHTML='<div class="ch"><b>🌊 실제 기록은 여기까지입니다</b><span>'+kfmt(REAL_END)+'</span></div><p>AI의 바다는 앞으로 어떻게 차오를까요? 2035년까지 <b style="color:#d3c4f5">가상의 미래</b>로 이어 갈 수 있습니다. 2027년부터의 사건은 실제 뉴스가 아닌 시나리오입니다.'+(ME&&GM.over==null?' <span class="mine">★ 내 일도 계속 지켜야 합니다.</span>':'')+'</p>'+
+ forkEl.innerHTML='<div class="ch"><b>🌊 실제 기록은 여기까지입니다</b><span>'+kfmt(REAL_END)+'</span></div>'+(ME?'<div class="sec">지금까지 성적표</div>'+gradeHtml():'')+'<p>AI의 바다는 앞으로 어떻게 차오를까요? 2035년까지 <b style="color:#d3c4f5">가상의 미래</b>로 이어 갈 수 있습니다. 2027년부터의 사건은 실제 뉴스가 아닌 시나리오입니다.'+(ME&&GM.over==null?' <span class="mine">★ 내 일도 계속 지켜야 합니다.</span>':'')+'</p>'+
   '<div class="fk">'+[[1,'🐢','느리게','지금보다 천천히'],[2,'🌊','지금 추세','지금 속도 그대로'],[3,'🚀','빠르게','지금보다 훨씬 빨리']].map(a=>'<button type="button" data-f="'+a[0]+'"><span class="i">'+a[1]+'</span><b>'+a[2]+'</b><small>'+a[3]+'</small></button>').join('')+'</div>'+
   '<div class="cb">'+cbtn('end','🏁 여기서 끝내기','잠긴 땅을 가라앉히고 남은 땅만 봅니다')+'</div>';
  forkEl.hidden=false;
@@ -1194,7 +1324,7 @@ function showVals(){
   const z0=Math.round(TC[g.idx]*NZ),p=ME&&ME.p.find(o=>o.g===g),zs=g.zones.slice(z0);n+=zs.length;
   return '<li><span class="vn"><b>'+esc(g.name)+'</b> · '+(z0?zs.length+'/'+NZ+'구역 남음':'모두 남음')+'</span>'+zs.map((z,k)=>'<span class="vc'+(z0+k===NZ-1?' core':'')+(p&&p.pr[z0+k]>0?' mine':'')+'">'+esc(z)+'</span>').join('')+'</li>';
  }).join('');
- valsEl.innerHTML='<div class="ch"><b>🏝 남은 인류의 가치</b><span>'+kfmt(END)+(END>REAL_END?' · 가상':'')+' · '+n+'가지</span><button class="x" type="button" aria-label="닫기">×</button></div><p style="margin:2px 0 4px;color:#b9c4d8">AI의 바다에 잠기지 않고 아직 사람의 자리로 남은 일들입니다.'+(ME?' <span class="mine">금색</span>은 내 일이 걸친 곳입니다.':'')+'</p><ul class="vl">'+rows+'</ul>';
+ valsEl.innerHTML=(ME?'<div class="ch"><b>🏁 성적표</b><span>'+kfmt(END)+(END>REAL_END?' · 가상 · '+FUTN[FUT]:'')+'</span><button class="x" type="button" aria-label="닫기">×</button></div>'+gradeHtml():'')+'<div class="ch"><b>🏝 남은 인류의 가치</b><span>'+kfmt(END)+(END>REAL_END?' · 가상':'')+' · '+n+'가지</span>'+(ME?'':'<button class="x" type="button" aria-label="닫기">×</button>')+'</div><p style="margin:2px 0 4px;color:#b9c4d8">AI의 바다에 잠기지 않고 아직 사람의 자리로 남은 일들입니다.'+(ME?' <span class="mine">금색</span>은 내 일이 걸친 곳입니다.':'')+'</p><ul class="vl">'+rows+'</ul>';
  valsEl.hidden=false;valsEl.scrollTop=0;
 }
 valsEl.addEventListener('click',e=>{if(e.target.closest('.x'))valsEl.hidden=true;});
@@ -1227,7 +1357,7 @@ function frame(t){
  const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
  const s=t/1000;
  if(playing){
-  if(GM.dec){if(GM.res){if(!GM.res.roll){GM.rt-=dt;if(GM.rt<=0)endDec();}}else if(!GM.pick){GM.cd-=dt;cdUpd();if(GM.cd<=0){if(!GM.dec.calm)say(GM.dec.p,'edge','버텨 보자');endDec();}}}
+  if(GM.dec){if(GM.res){if(!GM.res.roll){GM.rt-=dt;if(GM.rt<=0)endDec();}}else if(!GM.pick){GM.cd-=dt;cdUpd();if(GM.cd<=0){say(GM.dec.p,'edge','버텨 보자');judge(false);endDec();}}}
   else if(hold>0)hold-=dt*speed;
   else{
    playPos+=dt*speed*END/8;
@@ -1238,7 +1368,7 @@ function frame(t){
     if(wm){v=Math.max(month,wm-1);setMonth(v);playPos=wm-.001;startDec(mkWave(wm));}
     else{const n=events.filter(e=>e.i>month&&e.i<=v).length,cr=month<=REAL_END&&v>REAL_END;setMonth(v);if(n){hold=.8+.35*(n-1);playPos=v;}if(cr){hold=Math.max(hold,1.6);playPos=v;}}
    }
-   if(v>=END&&!GM.dec){playing=false;if(ME)saveBest();setPlay();if(END===REAL_END)showFork();else startEnding();}
+   if(v>=END&&!GM.dec){playing=false;if(ME){saveBest();if(GM.over==null)award('survive');const gd=grade();if(gd&&gd.v>=99.5)award('flawless');}setPlay();if(END===REAL_END)showFork();else startEnding();}
   }
  }
  regs.forEach(g=>{
@@ -1264,7 +1394,7 @@ if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else addEventListen
 setMonth(0);
 regs.forEach(g=>{DC[g.idx]=TC[g.idx];});
 restoreJob();
-if(ME)autoStart(2000);else if(armed)meBox.classList.add('ask');
+if(ME)autoStart(2000);else setTimeout(()=>{if(!ME&&!playing&&month===0&&jdEl.hidden)openJD();},800); // 처음 오면 직업 카드부터
 people.forEach(q=>{q.x=q.tx;q.y=q.ty;q.t=1;q.sk=q.fate==='sunk'?10:0;});
 updateLevel();clearSel();
 ready=true;
