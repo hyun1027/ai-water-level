@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 수위와 인류의 남은 영역</title>
 <meta name="claude:search" content="AI 발전을 차오르는 바다로, 21개 인간 역량을 대륙과 섬으로 그린 인터랙티브 지도입니다. 2010년부터 지금까지 시간 막대를 재생하면 실제 AI 사건에 따라 땅이 바깥부터 잠기고, 사람들은 버티거나 이주하거나 낙오하며, 잠긴 땅에서는 AI 로봇이 일합니다. 어두운 바다 위 색칠된 땅과 말풍선이 있는 시뮬레이션형 인포그래픽입니다.">
-<meta name="version" content="1.1">
+<meta name="version" content="1.2">
 <style>
 :root{--fg:#e8eef7;--mut:#7d8aa3;--acc:#ffd166;--blue:#7cc4ff;--org:#ff8a3d}
 *{box-sizing:border-box}
@@ -128,7 +128,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
   <div id="date" class="date"></div>
  </div>
  <div id="info" class="info"></div>
- <p class="note">땅 넓이는 높이(인간 고유도)에 비례 · 땅마다 5구역(각 20%) · 사건마다 AI가 바깥부터 몇 번째 구역의 일까지 해냈는지 기록하고, 그 시점까지 가장 깊이 닿은 구역까지 잠김 · 가장 안쪽 구역은 어느 땅도 잠기지 않음 · 처음 거주자는 쉬운 일의 땅에 많고, 어려운 일의 땅일수록 적음 ·지도에는 물가에 맞닿은 구역 이름만 보이고, 땅에 마우스를 올리면 다섯 구역이 모두 보임 ·남은 인류 영역 = 높이로 가중한 남은 면적 · v1.1</p>
+ <p class="note">땅 넓이는 높이(인간 고유도)에 비례 · 땅마다 5구역(각 20%) · 사건마다 AI가 바깥부터 몇 번째 구역의 일까지 해냈는지 기록하고, 그 시점까지 가장 깊이 닿은 구역까지 잠김 · 가장 안쪽 구역은 어느 땅도 잠기지 않음 · 처음 거주자는 쉬운 일의 땅에 많고, 어려운 일의 땅일수록 적음 ·지도에는 물가에 맞닿은 구역 이름만 보이고, 땅에 마우스를 올리면 다섯 구역이 모두 보임 ·남은 인류 영역 = 높이로 가중한 남은 면적 · v1.2</p>
 </div>
 <div id="tip" class="tip" hidden></div>
 <script src="data.js"></script>
@@ -658,8 +658,9 @@ let onScreen=true,chatT=1.5;
 if(window.IntersectionObserver)new IntersectionObserver(es=>{onScreen=es[es.length-1].isIntersecting;}).observe(cv);
 if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else addEventListener('resize',fit);
 
-setMonth(END);
+setMonth(0);
 regs.forEach(g=>{DC[g.idx]=TC[g.idx];});
+if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setTimeout(()=>{if(!playing&&month===0){playPos=0;hold=0;playing=true;setPlay();}},1500);
 people.forEach(q=>{q.x=q.tx;q.y=q.ty;q.t=1;q.sk=q.fate==='sunk'?10:0;});
 updateLevel();clearSel();
 ready=true;
